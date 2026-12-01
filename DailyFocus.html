@@ -1,0 +1,3671 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="aurora">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DailyFocus</title>
+  <style>
+/* =========================================================
+   Themes — each store theme is one block of colors.
+   --bg-grad paints the colorful blobs behind everything.
+   ========================================================= */
+:root, [data-theme="aurora"] {
+  --bg: #f5f0ff;
+  --bg-grad:
+    radial-gradient(circle at 5% 10%, #ffc4e4 0, transparent 35%),
+    radial-gradient(circle at 95% 5%, #bcd2ff 0, transparent 38%),
+    radial-gradient(circle at 90% 90%, #b3f0d8 0, transparent 38%),
+    radial-gradient(circle at 5% 95%, #ffdfab 0, transparent 38%);
+  --surface: rgba(255, 255, 255, .8);
+  --surface-2: #f1eaff;
+  --text: #24173f; --muted: #6c628c; --border: rgba(124, 58, 237, .16);
+  --accent: #7c3aed; --accent-2: #ec4899;
+  --good: #16a34a; --good-bg: #dcfce7; --bad: #dc2626; --bad-bg: #fee2e2;
+  --shadow: 0 12px 32px -14px rgba(76, 29, 149, .3);
+}
+[data-theme="ocean"] {
+  --bg: #e8f6ff;
+  --bg-grad:
+    radial-gradient(circle at 5% 10%, #9fe0ff 0, transparent 35%),
+    radial-gradient(circle at 95% 5%, #b3c6ff 0, transparent 38%),
+    radial-gradient(circle at 90% 90%, #9cf0e0 0, transparent 38%),
+    radial-gradient(circle at 5% 95%, #c9f0ff 0, transparent 38%);
+  --surface-2: #e0f2fb;
+  --text: #0b2a3c; --muted: #4c6b7e; --border: rgba(2, 132, 199, .16);
+  --accent: #0284c7; --accent-2: #14b8a6;
+  --shadow: 0 12px 32px -14px rgba(2, 80, 140, .3);
+}
+[data-theme="sunset"] {
+  --bg: #fff1e8;
+  --bg-grad:
+    radial-gradient(circle at 5% 10%, #ffbfa3 0, transparent 35%),
+    radial-gradient(circle at 95% 5%, #ffb0d0 0, transparent 38%),
+    radial-gradient(circle at 90% 90%, #ffe08f 0, transparent 38%),
+    radial-gradient(circle at 5% 95%, #ffcbb0 0, transparent 38%);
+  --surface-2: #ffeee3;
+  --text: #3b1a10; --muted: #83594a; --border: rgba(234, 88, 12, .16);
+  --accent: #ea580c; --accent-2: #db2777;
+  --shadow: 0 12px 32px -14px rgba(160, 50, 10, .3);
+}
+[data-theme="forest"] {
+  --bg: #ecf8ee;
+  --bg-grad:
+    radial-gradient(circle at 5% 10%, #b5efc2 0, transparent 35%),
+    radial-gradient(circle at 95% 5%, #d6f59e 0, transparent 38%),
+    radial-gradient(circle at 90% 90%, #a3e8d8 0, transparent 38%),
+    radial-gradient(circle at 5% 95%, #e6f5b8 0, transparent 38%);
+  --surface-2: #e4f4e7;
+  --text: #102a17; --muted: #4d6853; --border: rgba(21, 128, 61, .16);
+  --accent: #15803d; --accent-2: #65a30d;
+  --shadow: 0 12px 32px -14px rgba(20, 90, 40, .3);
+}
+[data-theme="candy"] {
+  --bg: #fff0fa;
+  --bg-grad:
+    radial-gradient(circle at 5% 10%, #ffbde1 0, transparent 35%),
+    radial-gradient(circle at 95% 5%, #bff4ff 0, transparent 38%),
+    radial-gradient(circle at 90% 90%, #fff19c 0, transparent 38%),
+    radial-gradient(circle at 5% 95%, #d6c4ff 0, transparent 38%);
+  --surface-2: #ffe9f6;
+  --text: #3a1030; --muted: #815d77; --border: rgba(219, 39, 119, .16);
+  --accent: #db2777; --accent-2: #0891b2;
+  --shadow: 0 12px 32px -14px rgba(160, 20, 90, .3);
+}
+[data-theme="midnight"] {
+  color-scheme: dark;
+  --bg: #0c0e24;
+  --bg-grad:
+    radial-gradient(circle at 5% 10%, rgba(139, 92, 246, .45) 0, transparent 38%),
+    radial-gradient(circle at 95% 5%, rgba(236, 72, 153, .3) 0, transparent 38%),
+    radial-gradient(circle at 90% 90%, rgba(34, 211, 238, .25) 0, transparent 38%),
+    radial-gradient(circle at 5% 95%, rgba(59, 130, 246, .3) 0, transparent 38%);
+  --surface: rgba(30, 32, 66, .82);
+  --surface-2: #2a2d5c;
+  --text: #eeedff; --muted: #a6a8d6; --border: rgba(255, 255, 255, .1);
+  --accent: #8b5cf6; --accent-2: #ec4899;
+  --good: #4ade80; --good-bg: #153a2a; --bad: #f87171; --bad-bg: #401c26;
+  --shadow: 0 12px 32px -14px rgba(0, 0, 0, .7);
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--bg); }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background-color: var(--bg);
+  background-image: var(--bg-grad);
+  background-attachment: fixed;
+}
+h1, h2, h3 { margin: 0 0 .35em; line-height: 1.2; }
+h1 { font-size: 1.8rem; }
+p { margin: 0; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.muted { color: var(--muted); }
+.small { font-size: .875rem; }
+.center { text-align: center; }
+.center-row { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 1rem; }
+.gradient-text {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+main { max-width: 1000px; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+.card {
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+}
+.grid { display: grid; gap: 1rem; }
+.section-title { margin: 2rem 0 .2rem; font-size: 1.25rem; }
+.section-blurb { margin-bottom: .9rem; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+  padding: .65rem 1.15rem;
+  border: 1px solid transparent; border-radius: 12px;
+  background: var(--surface-2);
+  font-weight: 700;
+  transition: transform .1s, filter .15s, background .15s, box-shadow .15s;
+}
+.btn:hover:not(:disabled) { filter: brightness(1.06); }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { opacity: .5; }
+.btn.primary {
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 8px 18px -8px var(--accent);
+}
+.btn.ghost { background: var(--surface); border-color: var(--border); }
+.btn.ghost:hover:not(:disabled) { background: var(--surface-2); }
+.btn.small { padding: .4rem .85rem; font-size: .875rem; border-radius: 10px; }
+.btn.big { padding: .9rem 1.8rem; font-size: 1.05rem; }
+.btn.block { width: 100%; }
+
+/* ---------- Top bar ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; gap: 1rem;
+  padding: .65rem 1.25rem;
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.brand { display: flex; align-items: center; gap: .3rem; background: none; border: 0; padding: 0; font-weight: 900; font-size: 1.2rem; }
+.topbar nav { display: flex; gap: .25rem; }
+.nav-btn {
+  display: flex; align-items: center; gap: .3rem;
+  background: none; border: 0; padding: .45rem .85rem; border-radius: 999px;
+  font-weight: 700; color: var(--muted);
+}
+.nav-btn:hover { color: var(--text); background: var(--surface-2); }
+.nav-btn.active { color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+.dot {
+  display: inline-grid; place-items: center;
+  min-width: 18px; height: 18px; padding: 0 5px; margin-left: .2rem;
+  border-radius: 999px; background: #ef4444; color: #fff;
+  font-size: .7rem; font-weight: 800;
+  animation: pulse 1.6s infinite;
+}
+@keyframes pulse { 50% { transform: scale(1.15); } }
+.locked .topbar nav, .locked .brand, .locked .back-btn { opacity: .35; pointer-events: none; }
+.user-box { margin-left: auto; display: flex; align-items: center; gap: .55rem; }
+.level-pill {
+  padding: .3rem .65rem; border-radius: 999px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff;
+  font-size: .8rem; font-weight: 800;
+}
+.points-pill {
+  padding: .3rem .8rem; border-radius: 999px;
+  background: linear-gradient(135deg, #fde68a, #fbbf24); color: #422006;
+  font-weight: 800; font-variant-numeric: tabular-nums;
+}
+.points-pill.bump { animation: bump .45s ease; }
+@keyframes bump { 50% { transform: scale(1.2); } }
+.icon-btn {
+  display: grid; place-items: center; width: 36px; height: 34px; padding: 0;
+  border: 1px solid var(--border); border-radius: 10px;
+  background: var(--surface); font-size: 1.05rem;
+}
+.icon-btn:hover { background: var(--surface-2); }
+.user-chip { display: flex; align-items: center; gap: .35rem; font-weight: 700; }
+.user-chip .avatar { display: inline-grid; place-items: center; width: 32px; height: 32px; font-size: 1.4rem; line-height: 1; --r: .6; }
+
+/* ---------- Login ---------- */
+.auth { max-width: 420px; margin: 2rem auto; }
+.auth-hero { text-align: center; margin-bottom: 1.5rem; }
+.auth-hero .logo { font-size: 3.8rem; line-height: 1.2; animation: float 3s ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(-8px); } }
+.auth-hero h1 { font-size: 2.6rem; font-weight: 900; }
+.feature-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin-top: 1rem; }
+.feature-chips span {
+  padding: .3rem .75rem; border-radius: 999px;
+  background: linear-gradient(135deg, var(--c1), var(--c2)); color: #fff;
+  font-size: .8rem; font-weight: 700;
+}
+.tabs { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; margin-bottom: 1.25rem; background: var(--surface-2); border-radius: 12px; }
+.tab { border: 0; background: none; padding: .5rem; border-radius: 9px; font-weight: 700; color: var(--muted); }
+.tab.active { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }
+label { display: block; margin-bottom: 1rem; font-size: .9rem; font-weight: 700; }
+input {
+  display: block; width: 100%; margin-top: .35rem; padding: .7rem .85rem;
+  font: inherit; color: var(--text); background: var(--surface);
+  border: 1px solid var(--border); border-radius: 12px;
+}
+input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+.error { min-height: 1.4em; margin-bottom: .75rem; color: var(--bad); font-size: .9rem; }
+.hint { margin-top: 1rem; text-align: center; }
+
+/* ---------- Home: hero ---------- */
+.hero {
+  display: flex; align-items: center; gap: 1.25rem;
+  padding: 1.5rem; border-radius: 26px; color: #fff;
+  background: linear-gradient(120deg, var(--accent), var(--accent-2));
+  box-shadow: 0 16px 36px -16px var(--accent);
+}
+.hero-avatar {
+  flex: none; display: grid; place-items: center;
+  width: 84px; height: 84px; border-radius: 50%;
+  background: rgba(255, 255, 255, .25); font-size: 3rem;
+}
+.hero-main { flex: 1; min-width: 200px; }
+.hero h1 { margin-bottom: .4rem; }
+.level-row { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; }
+.level-badge { padding: .15rem .6rem; border-radius: 999px; background: #fff; color: var(--accent); font-weight: 800; font-size: .85rem; }
+.xp { height: 10px; margin-top: .5rem; overflow: hidden; border-radius: 999px; background: rgba(255, 255, 255, .3); }
+.xp div { height: 100%; border-radius: 999px; background: #fff; transition: width .5s; }
+.hero-chips { display: flex; flex-direction: column; gap: .5rem; }
+.streak-chip { padding: .5rem .9rem; border-radius: 999px; background: rgba(255, 255, 255, .22); font-weight: 800; white-space: nowrap; text-align: center; }
+button.streak-chip { border: 0; color: #fff; transition: background .15s; }
+button.streak-chip:hover { background: rgba(255, 255, 255, .35); }
+
+/* ---------- Home: Quick Play button ---------- */
+.quick-card {
+  display: flex; align-items: center; gap: 1rem;
+  width: 100%; margin-top: 1.25rem; padding: 1rem 1.25rem;
+  border: 0; border-radius: 22px; color: #fff; text-align: left;
+  background: linear-gradient(120deg, #f59e0b, #ec4899 50%, #8b5cf6);
+  background-size: 200% 100%;
+  box-shadow: 0 14px 30px -14px #ec4899;
+  animation: shimmer 6s ease-in-out infinite;
+  transition: transform .15s;
+}
+.quick-card:hover { transform: translateY(-3px); }
+@keyframes shimmer { 50% { background-position: 100% 0; } }
+.quick-dice {
+  flex: none; display: grid; place-items: center; width: 60px; height: 60px;
+  border-radius: 18px; background: rgba(255, 255, 255, .22); font-size: 2.3rem;
+}
+.quick-card:hover .quick-dice { animation: roll .6s ease; }
+@keyframes roll { to { transform: rotate(360deg); } }
+.quick-text { flex: 1; display: flex; flex-direction: column; }
+.quick-text b { font-size: 1.3rem; }
+.quick-go { flex: none; padding: .5rem 1rem; border-radius: 999px; background: rgba(255, 255, 255, .25); font-weight: 800; }
+
+/* Quick Play spinner screen */
+.quick { max-width: 520px; margin: 1rem auto; text-align: center; }
+.slot {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .4rem;
+  height: 210px; margin: 1.25rem 0 .75rem; border-radius: 22px; color: #fff;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 16px 36px -16px var(--accent);
+}
+.slot-icon { font-size: 4.2rem; line-height: 1; }
+.slot-name { font-size: 1.45rem; font-weight: 900; }
+.slot.tick .slot-icon, .slot.tick .slot-name { animation: slotTick .14s ease; }
+@keyframes slotTick { from { transform: translateY(-16px); opacity: .25; } }
+.slot.landed { animation: landed .5s ease; }
+@keyframes landed { 40% { transform: scale(1.08); } }
+.slot-hint { min-height: 1.5em; font-size: 1.2rem; font-weight: 900; color: var(--accent); }
+
+/* ---------- Home: daily quests ---------- */
+.quests { margin-top: 1.25rem; }
+.quests-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .5rem; margin-bottom: .75rem; }
+.quests-head h2 { margin: 0; font-size: 1.3rem; }
+.quest-list { display: grid; gap: .65rem; }
+.quest { display: flex; align-items: center; gap: 1rem; padding: .85rem 1rem; border-radius: 16px; background: var(--surface-2); }
+.quest.is-done { box-shadow: 0 0 0 2px var(--accent) inset; }
+.quest.is-claimed { opacity: .6; }
+.quest-icon {
+  flex: none; display: grid; place-items: center; width: 46px; height: 46px;
+  border-radius: 14px; font-size: 1.4rem;
+  background: linear-gradient(135deg, var(--c1), var(--c2));
+}
+.quest-body { flex: 1; min-width: 0; }
+.quest-text { font-weight: 700; }
+.bar { height: 8px; margin: .35rem 0 .15rem; overflow: hidden; border-radius: 999px; background: color-mix(in srgb, var(--text) 10%, transparent); }
+.bar div { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+.quest-action { flex: none; }
+.reward { padding: .3rem .7rem; border-radius: 999px; background: var(--surface); font-weight: 800; font-size: .85rem; }
+.claimed { color: var(--good); font-weight: 800; font-size: .9rem; }
+.chest {
+  display: flex; align-items: center; gap: 1rem;
+  margin-top: .75rem; padding: .85rem 1rem;
+  border: 2px dashed var(--border); border-radius: 16px;
+}
+.chest > div { flex: 1; }
+.chest-icon { font-size: 2rem; }
+.chest.ready { border: 0; background: linear-gradient(135deg, #fef3c7, #fcd34d); color: #422006; }
+.chest.ready .muted { color: #78530a; }
+.chest.ready .chest-icon { animation: wiggle 1s ease-in-out infinite; }
+@keyframes wiggle { 25% { transform: rotate(-12deg); } 75% { transform: rotate(12deg); } }
+
+/* ---------- Gradient tiles (modes, categories, activities) ---------- */
+.modes { grid-template-columns: repeat(4, 1fr); margin-top: 1.25rem; }
+.tiles { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); margin-top: 1.25rem; }
+.tile {
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; align-items: flex-start; gap: .35rem;
+  padding: 1.25rem; border: 0; border-radius: 22px; text-align: left; color: #fff;
+  background: linear-gradient(135deg, var(--c1), var(--c2));
+  box-shadow: 0 14px 28px -14px var(--c1);
+  transition: transform .15s, box-shadow .15s;
+}
+.tile::after {
+  content: ""; position: absolute; right: -36px; top: -36px;
+  width: 130px; height: 130px; border-radius: 50%;
+  background: rgba(255, 255, 255, .14);
+}
+.tile:hover { transform: translateY(-4px); box-shadow: 0 20px 34px -14px var(--c1); }
+.tile-icon {
+  display: grid; place-items: center; width: 56px; height: 56px;
+  border-radius: 16px; background: rgba(255, 255, 255, .22); font-size: 2rem;
+}
+.tile-name { font-size: 1.2rem; font-weight: 800; text-shadow: 0 1px 2px rgba(0, 0, 0, .15); }
+.tile-desc { font-size: .9rem; line-height: 1.4; }
+.tile-sub { margin-top: auto; padding: .2rem .65rem; border-radius: 999px; background: rgba(255, 255, 255, .24); font-size: .8rem; font-weight: 700; }
+
+/* ---------- Stats ---------- */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 1.25rem; }
+.stat { background: color-mix(in srgb, var(--c1) 12%, var(--surface)); }
+.stat-icon {
+  display: grid; place-items: center; width: 38px; height: 38px; margin-bottom: .4rem;
+  border-radius: 12px; font-size: 1.2rem;
+  background: linear-gradient(135deg, var(--c1), var(--c2));
+}
+.stat .value { font-size: 1.7rem; font-weight: 900; color: var(--c1); font-variant-numeric: tabular-nums; }
+[data-theme="midnight"] .stat .value { color: color-mix(in srgb, var(--c1) 60%, white); }
+
+/* ---------- Page banners ---------- */
+.banner {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+  padding: 1.5rem; border-radius: 26px; color: #fff;
+  background: linear-gradient(120deg, var(--c1), var(--c2));
+  box-shadow: 0 16px 36px -16px var(--c1);
+}
+.banner h1 { margin-bottom: .2rem; }
+.banner p { opacity: .95; }
+.balance { padding: .5rem 1rem; border-radius: 14px; background: rgba(255, 255, 255, .22); font-size: 1.35rem; font-weight: 900; }
+.rules { margin-top: 1.5rem; }
+.rules ul { margin: .5rem 0 .75rem; padding-left: 1.2rem; }
+
+/* ---------- Quiz ---------- */
+.quiz { max-width: 740px; margin: 0 auto; }
+.quiz-head { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; font-weight: 700; }
+.quiz-head .spacer { flex: 1; }
+.tag { padding: .25rem .75rem; border-radius: 999px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; font-size: .875rem; }
+.timer { height: 10px; margin: 1.25rem 0 .3rem; overflow: hidden; border-radius: 999px; background: var(--surface-2); }
+.timer-bar { width: 100%; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .1s linear; }
+.timer-bar.low { background: var(--bad); }
+.timer-text { text-align: right; font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.question { margin: .75rem 0 1.25rem; font-size: 1.5rem; }
+.double-badge { display: none; margin-left: .35rem; padding: .1rem .55rem; border-radius: 999px; background: linear-gradient(135deg, #22d3ee, #6366f1); color: #fff; font-size: .9rem; vertical-align: middle; }
+.doubled .double-badge { display: inline-block; }
+.options { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.option {
+  display: flex; align-items: center; gap: .75rem;
+  padding: 1rem; text-align: left; font-weight: 700;
+  background: var(--surface); border: 2px solid var(--border); border-radius: 14px;
+  transition: border-color .15s, background .15s, transform .1s, opacity .2s;
+}
+.option:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-2px); }
+.option .key {
+  flex: none; display: grid; place-items: center; width: 30px; height: 30px;
+  border-radius: 9px; color: #fff; font-size: .8rem;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+.option.correct { border-color: var(--good); background: var(--good-bg); }
+.option.wrong { border-color: var(--bad); background: var(--bad-bg); }
+.option.removed { opacity: .3; text-decoration: line-through; }
+.powerups { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
+.powerup { padding: .4rem .85rem; border: 1px dashed var(--accent); border-radius: 999px; background: var(--surface-2); font-size: .875rem; font-weight: 700; }
+.powerup:hover:not(:disabled) { background: var(--surface); }
+.powerup:disabled { opacity: .45; border-color: var(--border); }
+.powerup .count { color: var(--muted); }
+.feedback { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.25rem; padding: 1rem; border-radius: 14px; }
+.feedback:empty { display: none; }
+.feedback.good { background: var(--good-bg); }
+.feedback.bad { background: var(--bad-bg); }
+
+/* ---------- Results & activity "done" screens ---------- */
+.results { max-width: 520px; margin: 1rem auto; text-align: center; }
+.big-emoji { font-size: 4rem; line-height: 1.2; }
+.score { margin: .75rem 0 1rem; font-size: 3rem; font-weight: 900; }
+.score span { margin-left: .25rem; font-size: 1.1rem; font-weight: 700; color: var(--muted); }
+.earned { margin-bottom: 1.25rem; padding: .5rem 1rem; text-align: left; background: var(--surface-2); border-radius: 14px; }
+.earned div { display: flex; justify-content: space-between; padding: .45rem 0; }
+.earned .total { border-top: 1px solid var(--border); font-size: 1.1rem; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+.done { padding: 1rem 0; text-align: center; }
+.earned-pill {
+  display: inline-block; margin: 1rem 0 1.25rem; padding: .5rem 1.2rem;
+  border-radius: 999px; color: #422006; font-size: 1.2rem; font-weight: 900;
+  background: linear-gradient(135deg, #fde68a, #fbbf24);
+}
+
+/* ---------- Store ---------- */
+.store-grid { grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); }
+.item { display: flex; flex-direction: column; align-items: center; gap: .35rem; text-align: center; }
+.item.equipped { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent), var(--shadow); }
+.item h3 { margin: .25rem 0 0; font-size: 1rem; }
+.item-icon {
+  display: grid; place-items: center; width: 72px; height: 72px;
+  border-radius: 50%; background: var(--surface-2); font-size: 2.5rem;
+}
+.item-action { display: flex; flex-direction: column; align-items: center; gap: .25rem; margin-top: auto; padding-top: .5rem; }
+.need { font-size: .75rem; color: var(--muted); }
+.badge { padding: .15rem .6rem; border-radius: 999px; background: var(--surface-2); font-size: .75rem; font-weight: 700; }
+.swatch {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  width: 100%; height: 64px; border-radius: 14px;
+  background-color: var(--bg); background-image: var(--bg-grad);
+  border: 1px solid var(--border);
+}
+.swatch span { width: 20px; height: 20px; border-radius: 50%; }
+.swatch span:nth-child(1) { background: var(--surface-2); border: 1px solid var(--border); }
+.swatch span:nth-child(2) { background: var(--accent); }
+.swatch span:nth-child(3) { background: var(--accent-2); }
+
+/* ---------- Focus Zone ---------- */
+.tip { display: flex; align-items: flex-start; gap: 1rem; margin-top: 1.5rem; }
+.tip-icon { font-size: 1.8rem; }
+.activity { max-width: 760px; margin: 0 auto; }
+.activity-head { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
+.activity-head h2 { margin: 0; }
+.game-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; margin: .25rem 0 1rem; font-weight: 700; }
+.game-bar b { color: var(--accent); font-variant-numeric: tabular-nums; }
+
+/* Focus Timer */
+.choice-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; margin: 1.25rem 0; }
+.choice {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 1rem .5rem; border: 2px solid var(--border); border-radius: 16px; background: var(--surface);
+}
+.choice b { font-size: 1.2rem; }
+.choice span { font-size: .8rem; color: var(--muted); }
+.choice.active { border-color: transparent; color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+.choice.active span { color: rgba(255, 255, 255, .9); }
+.ring-wrap { position: relative; width: 260px; height: 260px; margin: 1rem auto .75rem; }
+.ring { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke-width: 14; }
+.ring-bg { stroke: var(--surface-2); }
+.ring-fg { stroke: url(#ringGrad); stroke-linecap: round; transition: stroke-dashoffset .25s linear; }
+.ring-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 2.5rem; text-align: center; }
+.ring-time { font-size: 3.2rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+
+/* Box Breathing */
+.breathe-stage { position: relative; display: grid; place-items: center; height: 320px; }
+.breathe-circle {
+  width: 140px; height: 140px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--accent-2) 65%, white), var(--accent));
+  box-shadow: 0 0 60px color-mix(in srgb, var(--accent) 55%, transparent);
+  transition: transform 4s ease-in-out;
+}
+.breathe-circle.big { transform: scale(2); }
+.breathe-text {
+  position: absolute; inset: 0; pointer-events: none;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, .3);
+}
+.breathe-text b { font-size: 1.2rem; }
+.breathe-text span { font-size: 2rem; font-weight: 900; }
+
+/* Memory Match */
+.memory-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .65rem; max-width: 420px; margin: 0 auto; }
+.mcard { position: relative; aspect-ratio: 1; padding: 0; border: 0; background: none; perspective: 600px; }
+.mcard span {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  border-radius: 14px; font-size: 2rem;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  transition: transform .35s;
+}
+.mcard .back { color: #fff; font-weight: 900; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+.mcard .front { background: var(--surface); border: 2px solid var(--border); transform: rotateY(180deg); }
+.mcard.up .back { transform: rotateY(180deg); }
+.mcard.up .front { transform: rotateY(0); }
+.mcard.matched .front { border-color: var(--good); background: var(--good-bg); }
+
+/* Color Clash */
+.intro { display: flex; flex-direction: column; align-items: center; gap: .9rem; max-width: 460px; margin: 0 auto; text-align: center; }
+.stroop-example { padding: .75rem 1.25rem; border-radius: 14px; background: #1b1838; color: #fff; font-weight: 700; }
+.stroop-example span { font-size: 1.4rem; font-weight: 900; }
+.stroop-stage { display: grid; place-items: center; height: 170px; margin-bottom: 1rem; border-radius: 22px; background: #1b1838; }
+.stroop-stage span { font-size: clamp(2.5rem, 9vw, 4rem); font-weight: 900; letter-spacing: .05em; }
+.pop { animation: pop .2s ease; }
+@keyframes pop { from { transform: scale(.8); opacity: .4; } }
+.flash-good { animation: flashGood .4s; }
+.flash-bad { animation: flashBad .4s; }
+@keyframes flashGood { from { box-shadow: 0 0 0 6px #22c55e inset; } }
+@keyframes flashBad { from { box-shadow: 0 0 0 6px #ef4444 inset; } }
+.stroop-buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; }
+.color-btn {
+  display: flex; align-items: center; justify-content: center; gap: .5rem;
+  padding: 1rem .5rem; border: 0; border-radius: 14px;
+  background: var(--c); color: var(--t); font-size: 1.05rem; font-weight: 800;
+  box-shadow: 0 8px 16px -8px var(--c);
+  transition: transform .1s;
+}
+.color-btn:active { transform: scale(.95); }
+.color-btn .key { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; background: rgba(255, 255, 255, .3); font-size: .75rem; }
+
+/* Number Hunt */
+.schulte-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; max-width: 420px; margin: 1rem auto 0; }
+.cell {
+  aspect-ratio: 1; border: 0; border-radius: 12px;
+  background: hsl(var(--h) 90% 87%); color: #1f1640;
+  font-size: 1.35rem; font-weight: 900;
+  transition: transform .1s, opacity .2s;
+}
+.cell:hover:not(:disabled) { transform: scale(1.06); }
+.cell.found { opacity: .3; color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+.cell:disabled { cursor: default; }
+.shake { animation: shake .3s; }
+@keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+/* ---------- Leaderboard ---------- */
+.board-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: 1.25rem 0; }
+.board-tab { padding: .5rem 1rem; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); font-weight: 700; }
+.board-tab:hover { background: var(--surface-2); }
+.board-tab.active { color: #fff; border-color: transparent; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+.podium { display: flex; justify-content: center; align-items: flex-end; gap: .75rem; margin-bottom: 1.25rem; }
+.podium-spot { display: flex; flex-direction: column; align-items: center; width: 150px; text-align: center; }
+.place-1 { --medal: #fbbf24; }
+.place-2 { --medal: #cbd5e1; }
+.place-3 { --medal: #e0894b; }
+.podium-avatar {
+  display: grid; place-items: center; width: 64px; height: 64px;
+  border: 4px solid var(--medal); border-radius: 50%;
+  background: var(--surface); font-size: 2.1rem; box-shadow: var(--shadow);
+}
+.place-1 .podium-avatar { width: 82px; height: 82px; font-size: 2.8rem; }
+.podium-name { max-width: 100%; margin-top: .4rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 800; }
+.podium-spot.is-me .podium-name { color: var(--accent); }
+.podium-value { font-size: .85rem; font-weight: 700; color: var(--muted); }
+.podium-block {
+  display: grid; place-items: center; width: 100%; margin-top: .5rem;
+  border-radius: 16px 16px 6px 6px; font-size: 2rem;
+  background: linear-gradient(180deg, var(--medal), color-mix(in srgb, var(--medal) 55%, #000));
+}
+.place-1 .podium-block { height: 120px; }
+.place-2 .podium-block { height: 90px; }
+.place-3 .podium-block { height: 65px; }
+.lb-list { display: grid; gap: .35rem; padding: .75rem; }
+.lb-row { display: flex; align-items: center; gap: .85rem; padding: .6rem .85rem; border-radius: 14px; }
+.lb-row:nth-child(odd) { background: var(--surface-2); }
+.lb-row.is-me { box-shadow: 0 0 0 2px var(--accent) inset; }
+.lb-rank { width: 2.6rem; text-align: center; font-size: 1.1rem; font-weight: 900; }
+.lb-avatar { flex: none; display: grid; place-items: center; width: 42px; height: 42px; font-size: 1.7rem; --r: .7; }
+.lb-name { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.you {
+  margin-left: .4rem; padding: .05rem .5rem; border-radius: 999px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff;
+  font-size: .7rem; font-weight: 800; vertical-align: middle;
+}
+.lb-value { font-weight: 900; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ---------- Settings ---------- */
+.settings-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1.25rem; align-items: start; }
+.setting h2 { margin-bottom: .75rem; font-size: 1.15rem; }
+.form-msg { min-height: 1.3em; margin-top: .5rem; font-size: .9rem; font-weight: 700; }
+.form-msg.ok { color: var(--good); }
+.form-msg.err { color: var(--bad); }
+.btn-row { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0; }
+.switch-row { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: .25rem 0 1rem; cursor: pointer; }
+.switch-row > span:first-child { font-weight: 700; }
+.switch-row input { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; opacity: 0; }
+.switch {
+  flex: none; position: relative; width: 46px; height: 26px; border-radius: 999px;
+  background: color-mix(in srgb, var(--text) 22%, transparent); transition: background .2s;
+}
+.switch::after {
+  content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px;
+  border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .3); transition: transform .2s;
+}
+.switch-row input:checked + .switch { background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+.switch-row input:checked + .switch::after { transform: translateX(20px); }
+.switch-row input:focus-visible + .switch { outline: 3px solid var(--accent); outline-offset: 2px; }
+.switch-row input:disabled + .switch { opacity: .4; }
+.range-row { display: flex; align-items: center; gap: .75rem; margin-bottom: 1rem; font-weight: 700; }
+.range-row input { flex: 1; width: auto; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; accent-color: var(--accent); }
+.range-row b { width: 3rem; text-align: right; font-variant-numeric: tabular-nums; }
+.shortcut-list { display: grid; gap: .5rem; }
+.shortcut-list div { display: flex; align-items: center; gap: .75rem; }
+kbd {
+  min-width: 2.8rem; padding: .15rem .5rem; text-align: center;
+  border: 1px solid var(--border); border-bottom-width: 3px; border-radius: 8px;
+  background: var(--surface-2); font: 700 .85rem/1.4 Consolas, ui-monospace, monospace;
+}
+.danger { border-color: color-mix(in srgb, var(--bad) 45%, transparent); }
+.danger-btn { color: #fff; background: var(--bad); }
+.import-card { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: .5rem; padding: .75rem 1rem; border-radius: 14px; background: var(--surface-2); text-align: left; }
+.import-info { flex: 1; min-width: 180px; }
+.import-card .btn-row { margin: 0; }
+.link-btn { padding: 0; border: 0; background: none; color: var(--accent); font-weight: 700; text-decoration: underline; }
+.auth-extra { margin-top: 1rem; text-align: center; }
+
+/* ---------- Progress page ---------- */
+.chart-card, .acc-card { margin-top: 1.25rem; }
+.chart-tabs { justify-content: flex-start; margin: .25rem 0 .75rem; }
+.bar-area {
+  display: grid; grid-template-columns: repeat(7, 1fr); gap: .5rem; align-items: end;
+  height: 200px; margin-top: 2rem; border-bottom: 1px solid var(--border);
+}
+.bar-col { position: relative; display: flex; align-items: flex-end; justify-content: center; height: 100%; outline: none; }
+.bar-fill {
+  width: min(44px, 100%); border-radius: 4px 4px 0 0;
+  background: var(--accent); transition: height .5s, filter .15s;
+}
+.bar-col:hover .bar-fill, .bar-col:focus-visible .bar-fill { filter: brightness(1.18); }
+.bar-col:focus-visible { box-shadow: 0 0 0 2px var(--accent) inset; border-radius: 6px; }
+.bar-labels { display: grid; grid-template-columns: repeat(7, 1fr); gap: .5rem; margin-top: .4rem; text-align: center; font-size: .8rem; color: var(--muted); }
+.bar-labels .today { color: var(--text); font-weight: 800; }
+[data-tip]:hover::after, [data-tip]:focus-visible::after {
+  content: attr(data-tip);
+  position: absolute; left: 50%; top: -6px; z-index: 5; transform: translate(-50%, -100%);
+  padding: .35rem .6rem; border-radius: 8px; white-space: nowrap; pointer-events: none;
+  background: var(--text); color: var(--bg); font-size: .78rem; font-weight: 700;
+}
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.25rem; align-items: start; }
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; max-width: 360px; }
+.cal-head { font-size: .72rem; color: var(--muted); text-align: center; }
+.cal-cell { position: relative; aspect-ratio: 1; border-radius: 6px; background: color-mix(in srgb, var(--text) 9%, transparent); }
+.cal-cell.l1 { background: color-mix(in srgb, var(--accent) 35%, var(--surface-2)); }
+.cal-cell.l2 { background: color-mix(in srgb, var(--accent) 68%, var(--surface-2)); }
+.cal-cell.l3 { background: var(--accent); }
+.cal-cell.today { box-shadow: 0 0 0 2px var(--text) inset; }
+.cal-cell.empty { background: none; }
+.cal-legend { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-top: .9rem; font-size: .8rem; color: var(--muted); }
+.cal-legend .cal-cell { display: inline-block; width: 14px; height: 14px; margin-right: .35rem; vertical-align: -2px; aspect-ratio: auto; }
+.best-list { display: grid; gap: .45rem; }
+.best-list div { display: flex; justify-content: space-between; gap: 1rem; padding: .5rem .75rem; border-radius: 12px; background: var(--surface-2); }
+.best-list b { text-align: right; }
+.acc-row { display: grid; grid-template-columns: 10rem 1fr 7rem; align-items: center; gap: .75rem; padding: .35rem 0; }
+.acc-bar { height: 10px; overflow: hidden; border-radius: 999px; background: color-mix(in srgb, var(--text) 9%, transparent); }
+.acc-bar div { height: 100%; border-radius: 999px; background: var(--accent); }
+.acc-val { text-align: right; font-size: .9rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* ---------- Avatar frames & titles (store items) ---------- */
+.av { border-radius: 50%; }
+.frame-gold { box-shadow: 0 0 0 calc(var(--r, 1) * 3px) #fbbf24, 0 0 calc(var(--r, 1) * 14px) #fbbf24; }
+.frame-ice { box-shadow: 0 0 0 calc(var(--r, 1) * 3px) #67e8f9, 0 0 calc(var(--r, 1) * 14px) #38bdf8; }
+.frame-fire { box-shadow: 0 0 0 calc(var(--r, 1) * 3px) #f97316, 0 0 calc(var(--r, 1) * 16px) #ef4444; animation: flicker 1.2s ease-in-out infinite; }
+@keyframes flicker { 50% { box-shadow: 0 0 0 calc(var(--r, 1) * 3px) #fb923c, 0 0 calc(var(--r, 1) * 24px) #f97316; } }
+.frame-rainbow {
+  box-shadow:
+    0 0 0 calc(var(--r, 1) * 2px) #ef4444, 0 0 0 calc(var(--r, 1) * 4px) #f59e0b,
+    0 0 0 calc(var(--r, 1) * 6px) #22c55e, 0 0 0 calc(var(--r, 1) * 8px) #3b82f6;
+}
+.title-pill {
+  display: inline-block; margin-left: .5rem; padding: .15rem .65rem; border-radius: 999px;
+  background: linear-gradient(135deg, #fde68a, #fbbf24); color: #422006;
+  font-size: .8rem; font-weight: 800; vertical-align: middle; white-space: nowrap;
+}
+.small-pill { margin-left: .4rem; padding: .05rem .45rem; font-size: .68rem; }
+.podium-title { font-size: .75rem; font-weight: 800; color: var(--accent); }
+.item-icon.title-preview { width: 100%; height: 72px; border-radius: 14px; font-size: 1rem; color: var(--muted); }
+.title-preview .title-pill { margin: 0; font-size: .95rem; }
+
+/* ---------- Quiz fun facts ---------- */
+.fact { margin-top: .45rem; font-size: .88rem; line-height: 1.4; }
+
+/* ---------- Focus Timer background sounds ---------- */
+.ambient-row { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin: 0 0 1.25rem; }
+.ambient-label { width: 100%; font-size: .9rem; font-weight: 700; }
+.running-ambient { justify-content: center; margin: 1.25rem 0 0; }
+.chip { padding: .4rem .8rem; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); font-size: .875rem; font-weight: 700; }
+.chip:hover { background: var(--surface-2); }
+.chip.active { color: #fff; border-color: transparent; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+
+/* ---------- Achievements ---------- */
+.ach-card { margin-top: 1.25rem; }
+.ach-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: .75rem; }
+.ach { display: flex; flex-direction: column; gap: .2rem; padding: .9rem; border-radius: 16px; background: var(--surface-2); color: var(--muted); }
+.ach-icon { font-size: 1.8rem; filter: grayscale(1); opacity: .45; }
+.ach b { color: var(--text); }
+.ach-desc { font-size: .8rem; line-height: 1.35; }
+.ach-reward { margin-top: auto; padding-top: .35rem; font-size: .78rem; font-weight: 800; }
+.ach.got { color: rgba(255, 255, 255, .92); background: linear-gradient(135deg, var(--c1), var(--c2)); box-shadow: 0 10px 22px -12px var(--c1); }
+.ach.got .ach-icon { filter: none; opacity: 1; }
+.ach.got b { color: #fff; }
+
+/* ---------- Sequence Memory ---------- */
+.seq-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; max-width: 340px; margin: 0 auto 1rem; }
+.seq-tile {
+  aspect-ratio: 1; border: 0; border-radius: 18px; opacity: .35;
+  background: linear-gradient(135deg, var(--c1), var(--c2));
+  transition: opacity .12s, transform .12s, box-shadow .12s;
+}
+.seq-tile:disabled { cursor: default; }
+.seq-tile:not(:disabled):hover { opacity: .6; }
+.seq-tile.lit { opacity: 1; transform: scale(1.06); box-shadow: 0 0 28px var(--c1); }
+.seq-tile.wrong-tile { opacity: 1; background: var(--bad); }
+
+/* ---------- Reaction Time ---------- */
+.reaction-pad {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem;
+  width: 100%; height: 300px; padding: 1rem; border: 0; border-radius: 22px;
+  color: #fff; text-align: center; user-select: none; touch-action: manipulation;
+  transition: background .08s;
+}
+.reaction-pad b { font-size: 2.4rem; font-weight: 900; }
+.reaction-pad span { max-width: 420px; font-size: .95rem; opacity: .92; }
+.reaction-pad.idle, .reaction-pad.result { background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+.reaction-pad.waiting { background: #dc2626; }
+.reaction-pad.go { background: #16a34a; }
+.reaction-pad.early { background: #f59e0b; color: #422006; }
+
+/* ---------- Odd One Out ---------- */
+.odd-grid { display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); gap: .4rem; max-width: 420px; margin: .75rem auto 0; }
+.odd-cell {
+  display: grid; place-items: center; aspect-ratio: 1; padding: 0; border: 0; border-radius: 12px;
+  background: var(--surface-2); font-size: calc(8.5rem / var(--n, 3)); line-height: 1;
+  transition: transform .1s;
+}
+.odd-cell:hover { transform: scale(1.06); }
+
+/* ---------- Win effects ---------- */
+.fx-layer { position: fixed; inset: 0; z-index: 60; overflow: hidden; pointer-events: none; }
+.fx-layer span { position: absolute; top: -40px; animation-name: fall; animation-timing-function: linear; animation-fill-mode: forwards; }
+.fx-confetti { width: 9px; height: 15px; border-radius: 2px; }
+.fx-star { font-size: 1.5rem; }
+@keyframes fall { to { transform: translate(var(--drift, 0), 110vh) rotate(var(--spin, 360deg)); } }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: 1.5rem; z-index: 50;
+  max-width: calc(100% - 2rem);
+  padding: .75rem 1.2rem; border-radius: 14px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff;
+  font-weight: 700; box-shadow: var(--shadow);
+  opacity: 0; transform: translate(-50%, 1rem); pointer-events: none;
+  transition: opacity .25s, transform .25s;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- Medium screens: menu gets its own row ---------- */
+@media (max-width: 1150px) {
+  .topbar { flex-wrap: wrap; gap: .5rem; padding: .6rem .9rem; }
+  .topbar nav { order: 3; width: 100%; }
+  .nav-btn { flex: 1; justify-content: center; padding: .45rem .3rem; font-size: .85rem; }
+}
+
+/* ---------- Phones & small screens ---------- */
+@media (max-width: 760px) {
+  .user-chip .name, .level-pill { display: none; }
+  .brand { font-size: 1.05rem; }
+  .user-box { gap: .4rem; }
+  .nav-btn { white-space: nowrap; font-size: .8rem; }
+  .settings-grid, .stats-grid { grid-template-columns: 1fr; }
+  .reaction-pad { height: 240px; }
+  .acc-row { grid-template-columns: 7.5rem 1fr 6rem; }
+  .modes { grid-template-columns: 1fr 1fr; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .options { grid-template-columns: 1fr; }
+  .question { font-size: 1.25rem; }
+  .feedback { flex-direction: column; align-items: stretch; }
+  .choice-row { grid-template-columns: 1fr 1fr; }
+  .stroop-buttons { grid-template-columns: 1fr 1fr; }
+  .hero { flex-wrap: wrap; }
+}
+@media (max-width: 480px) {
+  .modes { grid-template-columns: 1fr; }
+  .podium-spot { width: 100px; }
+  .quick-go { display: none; }
+  .nav-btn { font-size: .75rem; }
+  .quest { flex-wrap: wrap; }
+  .quest-action { width: 100%; text-align: right; }
+}
+</style>
+</head>
+<body>
+  <header class="topbar" id="topbar" hidden>
+    <button class="brand" data-go="home" type="button"><span>☀️</span> <span class="gradient-text">DailyFocus</span></button>
+    <nav>
+      <button class="nav-btn" data-go="home" type="button">🏠 Home<span class="dot" id="questDot" hidden></span></button>
+      <button class="nav-btn" data-go="quiz" type="button">🧠 Quiz</button>
+      <button class="nav-btn" data-go="focus" type="button">🎯 Focus</button>
+      <button class="nav-btn" data-go="ranks" type="button">🏆 Ranks</button>
+      <button class="nav-btn" data-go="stats" type="button">📈 Stats</button>
+      <button class="nav-btn" data-go="store" type="button">🛍️ Store</button>
+    </nav>
+    <div class="user-box">
+      <button class="icon-btn" id="soundBtn" type="button" title="Sound on/off">🔊</button>
+      <button class="icon-btn" data-go="settings" type="button" title="Settings">⚙️</button>
+      <span class="level-pill" id="levelPill" title="Your level">Lv 1</span>
+      <span class="points-pill" id="pointsPill" title="Your points">⭐ <span id="pointsVal">0</span></span>
+      <span class="user-chip"><span class="avatar" id="userAvatar"></span><span class="name" id="userName"></span></span>
+      <button class="btn ghost small" id="logoutBtn" type="button">Log out</button>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+/* =========================================================
+   Question bank — add your own!
+
+   Each question looks like:
+     { q: 'Question text?', answer: 'Right answer', wrong: ['Wrong 1', 'Wrong 2', 'Wrong 3'],
+       fact: 'A short "did you know?" shown after answering (optional).' }
+
+   To add a new category, copy one of the blocks below and
+   give it a unique id. Answers are shuffled automatically.
+   ========================================================= */
+const CATEGORIES = [
+  {
+    id: 'general', name: 'General Knowledge', icon: '🌍',
+    questions: [
+      { q: 'How many days are in a leap year?', answer: '366', wrong: ['364', '365', '367'], fact: "Leap years add February 29 to keep the calendar in step with Earth's orbit, which takes about 365.25 days." },
+      { q: 'What is the largest ocean on Earth?', answer: 'Pacific Ocean', wrong: ['Atlantic Ocean', 'Indian Ocean', 'Arctic Ocean'], fact: "The Pacific is bigger than all of Earth's land put together." },
+      { q: 'How many sides does a hexagon have?', answer: '6', wrong: ['5', '7', '8'], fact: 'Honeybees build hexagon-shaped cells because the shape holds the most honey using the least wax.' },
+      { q: 'Which planet is known as the Red Planet?', answer: 'Mars', wrong: ['Venus', 'Jupiter', 'Mercury'], fact: 'Mars looks red because its soil is full of iron oxide, which is basically rust.' },
+      { q: 'What is the main ingredient in guacamole?', answer: 'Avocado', wrong: ['Tomato', 'Pea', 'Cucumber'], fact: 'Guacamole was first made by the Aztecs in what is now Mexico.' },
+      { q: 'How many minutes are in a full day?', answer: '1,440', wrong: ['1,240', '1,400', '2,440'], fact: "That's 24 hours × 60 minutes. A day also has 86,400 seconds." },
+      { q: 'What is the hardest natural substance?', answer: 'Diamond', wrong: ['Gold', 'Iron', 'Quartz'], fact: 'Diamonds are made of carbon, the same element as the graphite in pencils.' },
+      { q: 'How many players does each soccer team have on the field?', answer: '11', wrong: ['9', '10', '12'], fact: "That's 10 outfield players plus 1 goalkeeper." },
+      { q: 'How many colors are traditionally in a rainbow?', answer: '7', wrong: ['5', '6', '8'], fact: 'Red, orange, yellow, green, blue, indigo and violet. Isaac Newton picked seven colors.' },
+      { q: 'What is the largest planet in our solar system?', answer: 'Jupiter', wrong: ['Saturn', 'Neptune', 'Earth'], fact: 'More than 1,000 Earths could fit inside Jupiter.' },
+      { q: 'How many strings does a standard guitar have?', answer: '6', wrong: ['4', '5', '8'], fact: 'Bass guitars usually have 4 strings, and some guitars have 12.' },
+      { q: 'At what temperature does water freeze in Fahrenheit?', answer: '32 °F', wrong: ['0 °F', '10 °F', '50 °F'], fact: "That's the same as 0 °C." },
+      { q: 'Which instrument usually has 88 keys?', answer: 'Piano', wrong: ['Accordion', 'Xylophone', 'Harp'], fact: 'A standard piano has 52 white keys and 36 black keys.' },
+      { q: 'In which country is the Eiffel Tower?', answer: 'France', wrong: ['Italy', 'Spain', 'Belgium'], fact: "The Eiffel Tower was built for the 1889 World's Fair in Paris." },
+      { q: 'What do you call a shape with 8 sides?', answer: 'Octagon', wrong: ['Hexagon', 'Heptagon', 'Pentagon'], fact: 'Stop signs in many countries are octagons.' },
+      { q: 'What is the largest desert in the world?', answer: 'Antarctica', wrong: ['Sahara', 'Gobi', 'Arabian Desert'], fact: 'A desert is a place with very little rain or snow, so icy Antarctica counts!' },
+      { q: 'How many hours are in a week?', answer: '168', wrong: ['148', '172', '186'], fact: '7 days × 24 hours = 168 hours.' },
+      { q: 'In which sport do players hit a shuttlecock?', answer: 'Badminton', wrong: ['Tennis', 'Squash', 'Table tennis'], fact: "A shuttlecock can fly faster than 400 km/h off a pro player's racket." },
+      { q: 'What is the main language spoken in Brazil?', answer: 'Portuguese', wrong: ['Spanish', 'French', 'English'], fact: 'Brazil has more Portuguese speakers than any other country, even Portugal.' },
+      { q: 'What color do you get by mixing blue and yellow paint?', answer: 'Green', wrong: ['Purple', 'Orange', 'Brown'], fact: 'Red, yellow and blue are the traditional primary colors of paint.' },
+    ],
+  },
+  {
+    id: 'science', name: 'Science', icon: '🔬',
+    questions: [
+      { q: 'Which gas do plants take in from the air to make food?', answer: 'Carbon dioxide', wrong: ['Oxygen', 'Nitrogen', 'Hydrogen'], fact: 'Plants use sunlight to turn carbon dioxide and water into sugar, and they release oxygen.' },
+      { q: 'What is the chemical symbol for gold?', answer: 'Au', wrong: ['Ag', 'Gd', 'Go'], fact: "Au comes from 'aurum', the Latin word for gold." },
+      { q: 'How many bones are in the adult human body?', answer: '206', wrong: ['186', '226', '256'], fact: 'Babies are born with around 300 bones. Some of them fuse together as they grow.' },
+      { q: 'What is the closest star to Earth?', answer: 'The Sun', wrong: ['Proxima Centauri', 'Sirius', 'Polaris'], fact: 'Light from the Sun takes about 8 minutes to reach Earth.' },
+      { q: 'Which part of a cell is known as its "powerhouse"?', answer: 'Mitochondria', wrong: ['Nucleus', 'Ribosome', 'Cell wall'], fact: 'Mitochondria turn food into energy your cells can use.' },
+      { q: 'At what temperature does water boil at sea level?', answer: '100 °C', wrong: ['80 °C', '90 °C', '120 °C'], fact: 'At the top of Mount Everest, water boils at only about 70 °C because the air pressure is lower.' },
+      { q: 'About how fast does light travel?', answer: '300,000 km per second', wrong: ['3,000 km per second', '30,000 km per second', '3 million km per second'], fact: 'Light could travel around Earth about 7.5 times in one second.' },
+      { q: 'Which blood type is known as the universal donor?', answer: 'O negative', wrong: ['AB positive', 'A negative', 'B positive'], fact: 'O-negative blood can be given to almost anyone, so hospitals use it in emergencies.' },
+      { q: 'What is the chemical formula for water?', answer: 'H₂O', wrong: ['CO₂', 'O₂', 'H₂O₂'], fact: 'Each water molecule has two hydrogen atoms and one oxygen atom. H₂O₂ is hydrogen peroxide.' },
+      { q: 'Which planet is closest to the Sun?', answer: 'Mercury', wrong: ['Venus', 'Mars', 'Earth'], fact: 'A year on Mercury lasts just 88 Earth days.' },
+      { q: 'What force pulls objects toward the ground?', answer: 'Gravity', wrong: ['Magnetism', 'Friction', 'Inertia'], fact: "On the Moon, gravity is about one-sixth as strong as on Earth." },
+      { q: 'What is the largest organ of the human body?', answer: 'Skin', wrong: ['Liver', 'Brain', 'Lungs'], fact: 'Your skin protects your body, helps control your temperature and lets you feel touch.' },
+      { q: 'Which gas do people need to breathe in to live?', answer: 'Oxygen', wrong: ['Nitrogen', 'Helium', 'Carbon dioxide'], fact: 'Air is actually about 78% nitrogen and only about 21% oxygen.' },
+      { q: 'How many planets are in our solar system?', answer: '8', wrong: ['7', '9', '10'], fact: 'Pluto was reclassified as a dwarf planet in 2006.' },
+      { q: 'Which part of a plant makes most of its food?', answer: 'The leaves', wrong: ['The roots', 'The stem', 'The flowers'], fact: 'Leaves contain chlorophyll, which makes them green and captures sunlight.' },
+      { q: 'What is the hardest substance in the human body?', answer: 'Tooth enamel', wrong: ['Bone', 'Fingernails', 'Hair'], fact: 'Enamel is even harder than bone, but it cannot grow back once it is damaged.' },
+      { q: 'Which planet is famous for its big, bright rings?', answer: 'Saturn', wrong: ['Jupiter', 'Uranus', 'Neptune'], fact: "Saturn's rings are made mostly of chunks of ice, some as small as dust and some as big as houses." },
+      { q: 'What do we call animals that eat only plants?', answer: 'Herbivores', wrong: ['Carnivores', 'Omnivores', 'Insectivores'], fact: 'Elephants, cows and rabbits are all herbivores.' },
+      { q: 'What is the center of an atom called?', answer: 'Nucleus', wrong: ['Electron', 'Molecule', 'Orbit'], fact: 'The nucleus holds protons and neutrons, and electrons move around it.' },
+      { q: 'Sound travels fastest through which of these?', answer: 'Steel', wrong: ['Air', 'Water', 'Empty space'], fact: "Sound can't travel through empty space at all, which is why space is silent." },
+    ],
+  },
+  {
+    id: 'geography', name: 'Geography', icon: '🗺️',
+    questions: [
+      { q: 'What is the capital of Australia?', answer: 'Canberra', wrong: ['Sydney', 'Melbourne', 'Perth'], fact: 'Canberra was built to be the capital as a compromise between rivals Sydney and Melbourne.' },
+      { q: 'What is the largest country by area?', answer: 'Russia', wrong: ['Canada', 'China', 'United States'], fact: 'Russia stretches across 11 time zones.' },
+      { q: 'Mount Everest is part of which mountain range?', answer: 'Himalayas', wrong: ['Andes', 'Alps', 'Rockies'], fact: 'Everest is about 8,849 meters tall, the highest point above sea level on Earth.' },
+      { q: 'What is the capital of Canada?', answer: 'Ottawa', wrong: ['Toronto', 'Vancouver', 'Montreal'], fact: "Queen Victoria chose Ottawa as Canada's capital in 1857." },
+      { q: 'What is the largest hot desert in the world?', answer: 'Sahara', wrong: ['Gobi', 'Kalahari', 'Arabian'], fact: 'The Sahara is almost as big as the United States.' },
+      { q: 'Most of the Amazon rainforest is in which country?', answer: 'Brazil', wrong: ['Peru', 'Colombia', 'Venezuela'], fact: 'About 60% of the Amazon rainforest lies in Brazil.' },
+      { q: 'What is the smallest country in the world?', answer: 'Vatican City', wrong: ['Monaco', 'San Marino', 'Liechtenstein'], fact: 'Vatican City covers less than half a square kilometer.' },
+      { q: 'Which ocean lies between Africa and Australia?', answer: 'Indian Ocean', wrong: ['Atlantic Ocean', 'Pacific Ocean', 'Southern Ocean'], fact: 'The Indian Ocean is the third-largest ocean, after the Pacific and the Atlantic.' },
+      { q: 'What is the longest river in Africa?', answer: 'Nile', wrong: ['Congo', 'Niger', 'Zambezi'], fact: 'The Nile flows north through 11 countries before reaching the Mediterranean Sea.' },
+      { q: 'What is the capital of Japan?', answer: 'Tokyo', wrong: ['Kyoto', 'Osaka', 'Hiroshima'], fact: "Kyoto was Japan's capital for more than 1,000 years before Tokyo." },
+      { q: 'Which is the largest continent?', answer: 'Asia', wrong: ['Africa', 'North America', 'Europe'], fact: "Asia is home to about 60% of the world's people." },
+      { q: 'What is the capital of Egypt?', answer: 'Cairo', wrong: ['Alexandria', 'Giza', 'Luxor'], fact: 'The Great Pyramid of Giza stands just outside Cairo.' },
+      { q: 'Which country is shaped like a boot?', answer: 'Italy', wrong: ['Greece', 'Spain', 'Portugal'], fact: "The 'toe' of Italy's boot points toward the island of Sicily." },
+      { q: 'What is the capital of Brazil?', answer: 'Brasília', wrong: ['Rio de Janeiro', 'São Paulo', 'Salvador'], fact: 'Brasília was built from scratch and became the capital in 1960.' },
+      { q: 'Which continent has no countries?', answer: 'Antarctica', wrong: ['Australia', 'Africa', 'Europe'], fact: 'Antarctica is shared by an international agreement and is used mainly for science.' },
+      { q: 'Mount Kilimanjaro is in which country?', answer: 'Tanzania', wrong: ['Kenya', 'Uganda', 'Ethiopia'], fact: 'Kilimanjaro is the tallest mountain in Africa, at about 5,895 meters.' },
+      { q: 'What is the capital of Spain?', answer: 'Madrid', wrong: ['Barcelona', 'Seville', 'Valencia'], fact: 'Madrid sits close to the very center of Spain.' },
+      { q: 'Which U.S. state is made up entirely of islands?', answer: 'Hawaii', wrong: ['Alaska', 'Florida', 'Rhode Island'], fact: "Hawaii's islands were made by volcanoes, and some of them are still active." },
+      { q: 'Which river flows through London?', answer: 'The Thames', wrong: ['The Seine', 'The Danube', 'The Rhine'], fact: 'The Seine flows through Paris, and the Danube through Vienna and Budapest.' },
+      { q: 'What is the largest island in the world?', answer: 'Greenland', wrong: ['Borneo', 'Madagascar', 'Great Britain'], fact: 'Australia is bigger, but it counts as a continent rather than an island.' },
+    ],
+  },
+  {
+    id: 'history', name: 'History', icon: '📜',
+    questions: [
+      { q: 'Who was the first President of the United States?', answer: 'George Washington', wrong: ['Thomas Jefferson', 'Abraham Lincoln', 'John Adams'], fact: 'George Washington is the only U.S. president who never lived in the White House.' },
+      { q: 'In which year did World War II end?', answer: '1945', wrong: ['1939', '1944', '1950'], fact: 'The war ended in Europe in May 1945 and in Asia in September 1945.' },
+      { q: 'Which civilization built the pyramids of Giza?', answer: 'Ancient Egyptians', wrong: ['Romans', 'Greeks', 'Maya'], fact: 'The Great Pyramid was the tallest human-made structure in the world for more than 3,800 years.' },
+      { q: 'Who painted the Mona Lisa?', answer: 'Leonardo da Vinci', wrong: ['Michelangelo', 'Raphael', 'Vincent van Gogh'], fact: 'Leonardo was also an inventor who sketched ideas for flying machines.' },
+      { q: 'In which year did humans first land on the Moon?', answer: '1969', wrong: ['1959', '1965', '1972'], fact: 'Neil Armstrong became the first person to walk on the Moon on July 20, 1969.' },
+      { q: 'Which ship sank on its first voyage in 1912?', answer: 'Titanic', wrong: ['Lusitania', 'Britannic', 'Queen Mary'], fact: 'The Titanic hit an iceberg on its first trip from Southampton to New York.' },
+      { q: 'In which year did the Berlin Wall fall?', answer: '1989', wrong: ['1979', '1985', '1991'], fact: 'The wall had divided East and West Berlin since 1961.' },
+      { q: 'Who gave the famous "I Have a Dream" speech?', answer: 'Martin Luther King Jr.', wrong: ['Malcolm X', 'Nelson Mandela', 'Rosa Parks'], fact: 'He gave the speech in Washington, D.C. in 1963, in front of about 250,000 people.' },
+      { q: 'Who made the first solo nonstop flight across the Atlantic Ocean?', answer: 'Charles Lindbergh', wrong: ['Amelia Earhart', 'The Wright brothers', 'Howard Hughes'], fact: 'Lindbergh did it in 1927. Amelia Earhart became the first woman to do it in 1932.' },
+      { q: 'Which ancient city was buried when Mount Vesuvius erupted?', answer: 'Pompeii', wrong: ['Athens', 'Sparta', 'Carthage'], fact: 'The ash preserved Pompeii so well that people can still walk its streets today.' },
+      { q: 'Who is usually credited with inventing the telephone?', answer: 'Alexander Graham Bell', wrong: ['Thomas Edison', 'Nikola Tesla', 'Samuel Morse'], fact: 'Bell received a patent for the telephone in 1876.' },
+      { q: 'Which civilization built Machu Picchu?', answer: 'The Inca', wrong: ['The Aztecs', 'The Maya', 'The Olmecs'], fact: 'Machu Picchu sits about 2,400 meters up in the Andes mountains of Peru.' },
+      { q: 'In which country did the ancient Olympic Games begin?', answer: 'Greece', wrong: ['Italy', 'France', 'Egypt'], fact: 'The ancient Olympics began in Olympia, Greece, around 776 BC.' },
+      { q: 'Who was the first woman to win a Nobel Prize?', answer: 'Marie Curie', wrong: ['Florence Nightingale', 'Rosalind Franklin', 'Ada Lovelace'], fact: 'Marie Curie won two Nobel Prizes: one in physics and one in chemistry.' },
+      { q: 'What was the name of the ship that carried the Pilgrims to America in 1620?', answer: 'Mayflower', wrong: ['Santa María', 'Endeavour', 'Beagle'], fact: "The Santa María was one of Christopher Columbus's ships in 1492." },
+      { q: 'Who was known as the "Maid of Orléans"?', answer: 'Joan of Arc', wrong: ['Marie Antoinette', 'Queen Elizabeth I', 'Catherine the Great'], fact: 'Joan of Arc led French troops when she was only about 17 years old.' },
+      { q: 'Which famous wall was built to protect China from invaders?', answer: 'The Great Wall', wrong: ["Hadrian's Wall", 'The Berlin Wall', 'The Western Wall'], fact: "Hadrian's Wall was built by the Romans across northern England." },
+      { q: 'Who was the first emperor of Rome?', answer: 'Augustus', wrong: ['Julius Caesar', 'Nero', 'Caligula'], fact: 'Julius Caesar was never actually emperor. His adopted son Augustus was the first.' },
+      { q: 'In what year did Christopher Columbus first reach the Americas?', answer: '1492', wrong: ['1392', '1512', '1607'], fact: 'Columbus was trying to find a sea route to Asia.' },
+      { q: "Which invention of Johannes Gutenberg changed how books were made?", answer: 'The printing press', wrong: ['The telescope', 'The steam engine', 'The compass'], fact: "Gutenberg's press, from around 1440, made books much faster and cheaper to produce." },
+    ],
+  },
+  {
+    id: 'animals', name: 'Animals', icon: '🐾',
+    questions: [
+      { q: 'What is the largest animal on Earth?', answer: 'Blue whale', wrong: ['African elephant', 'Giraffe', 'Sperm whale'], fact: "A blue whale's tongue alone can weigh as much as an elephant." },
+      { q: 'How many legs does a spider have?', answer: '8', wrong: ['6', '10', '12'], fact: "Spiders aren't insects. They're arachnids, like scorpions." },
+      { q: 'What is the fastest land animal?', answer: 'Cheetah', wrong: ['Lion', 'Pronghorn', 'Greyhound'], fact: 'A cheetah can sprint at about 100 km/h (60 mph), but only for short bursts.' },
+      { q: 'What is a baby kangaroo called?', answer: 'Joey', wrong: ['Kit', 'Cub', 'Calf'], fact: 'A newborn joey is only about the size of a jellybean.' },
+      { q: 'How many hearts does an octopus have?', answer: '3', wrong: ['1', '2', '8'], fact: 'Octopuses also have blue blood.' },
+      { q: 'What is a group of lions called?', answer: 'A pride', wrong: ['A pack', 'A herd', 'A flock'], fact: 'A group of crows is called a murder, and a group of owls is a parliament.' },
+      { q: 'Which is the only mammal that can truly fly?', answer: 'Bat', wrong: ['Flying squirrel', 'Sugar glider', 'Colugo'], fact: 'Many bats find food in the dark using echolocation: they listen for the echoes of their own calls.' },
+      { q: 'What do giant pandas mostly eat?', answer: 'Bamboo', wrong: ['Fish', 'Berries', 'Insects'], fact: 'A giant panda can spend 10 to 16 hours a day eating.' },
+      { q: 'What is the tallest animal in the world?', answer: 'Giraffe', wrong: ['Elephant', 'Ostrich', 'Moose'], fact: "A giraffe's neck has seven bones, the same number as a human's." },
+      { q: 'Which bird cannot fly but is an amazing swimmer?', answer: 'Penguin', wrong: ['Ostrich', 'Kiwi', 'Emu'], fact: 'Emperor penguins can dive more than 500 meters deep.' },
+      { q: 'How many legs does an insect have?', answer: '6', wrong: ['4', '8', '10'], fact: 'Insects have three body parts: a head, a thorax and an abdomen.' },
+      { q: 'What do caterpillars turn into?', answer: 'Butterflies or moths', wrong: ['Bees', 'Beetles', 'Dragonflies'], fact: 'This big change is called metamorphosis.' },
+      { q: 'Which animal is called the "ship of the desert"?', answer: 'Camel', wrong: ['Horse', 'Elephant', 'Llama'], fact: "A camel's hump stores fat, not water." },
+      { q: 'What is the largest kind of big cat?', answer: 'Tiger', wrong: ['Lion', 'Jaguar', 'Leopard'], fact: 'No two tigers have the same stripe pattern.' },
+      { q: 'Which of these mammals lays eggs?', answer: 'Platypus', wrong: ['Kangaroo', 'Bat', 'Dolphin'], fact: 'The platypus and the echidnas are the only mammals that lay eggs.' },
+      { q: 'How do fish breathe underwater?', answer: 'With gills', wrong: ['With lungs', 'Through their skin', 'With their fins'], fact: 'Gills pull oxygen out of the water as it flows over them.' },
+      { q: 'Which of these animals can live the longest?', answer: 'Giant tortoise', wrong: ['Elephant', 'Horse', 'Dog'], fact: 'Some giant tortoises have lived for more than 150 years.' },
+      { q: 'What is a group of fish called?', answer: 'A school', wrong: ['A herd', 'A flock', 'A pack'], fact: 'Swimming in a school helps fish confuse predators.' },
+      { q: 'What is the largest land animal?', answer: 'African elephant', wrong: ['Hippopotamus', 'Rhinoceros', 'Giraffe'], fact: 'A large African elephant can weigh around 6,000 kg.' },
+      { q: "What color is a polar bear's skin?", answer: 'Black', wrong: ['White', 'Pink', 'Gray'], fact: 'Its fur looks white, but each hair is actually see-through.' },
+    ],
+  },
+  {
+    id: 'tech', name: 'Technology', icon: '💻',
+    questions: [
+      { q: 'What does "CPU" stand for?', answer: 'Central Processing Unit', wrong: ['Computer Personal Unit', 'Central Program Utility', 'Core Power Unit'], fact: "The CPU is often called the 'brain' of the computer." },
+      { q: 'What does "www" stand for in a web address?', answer: 'World Wide Web', wrong: ['World Web Wide', 'Wide World Web', 'Web World Wide'], fact: 'Tim Berners-Lee invented the World Wide Web in 1989.' },
+      { q: 'Which company makes the iPhone?', answer: 'Apple', wrong: ['Samsung', 'Google', 'Microsoft'], fact: 'The first iPhone came out in 2007.' },
+      { q: 'What does "HTML" stand for?', answer: 'HyperText Markup Language', wrong: ['HighText Machine Language', 'HyperTool Markup Language', 'Home Tool Making Language'], fact: 'HTML describes the structure of every web page, including this one!' },
+      { q: 'How many bits are in one byte?', answer: '8', wrong: ['4', '16', '32'], fact: 'A bit is the smallest unit of computer data: a single 0 or 1.' },
+      { q: 'On Windows, which shortcut usually copies selected text?', answer: 'Ctrl + C', wrong: ['Ctrl + V', 'Ctrl + X', 'Ctrl + Z'], fact: 'Ctrl + V pastes, Ctrl + X cuts and Ctrl + Z undoes.' },
+      { q: 'What is the "@" symbol called?', answer: 'At sign', wrong: ['Hashtag', 'Ampersand', 'Asterisk'], fact: "In Italian it's called 'chiocciola' (snail), and in Dutch 'apenstaartje' (little monkey tail)." },
+      { q: 'Who co-founded Microsoft with Paul Allen?', answer: 'Bill Gates', wrong: ['Steve Jobs', 'Mark Zuckerberg', 'Larry Page'], fact: 'Microsoft was founded in 1975.' },
+      { q: 'What does "USB" stand for?', answer: 'Universal Serial Bus', wrong: ['Universal System Board', 'United Serial Base', 'Ultra Speed Bus'], fact: 'USB arrived in 1996 to replace many different kinds of computer plugs.' },
+      { q: 'Which company owns YouTube?', answer: 'Google', wrong: ['Meta', 'Microsoft', 'Amazon'], fact: 'Google bought YouTube in 2006.' },
+      { q: 'What does "AI" stand for?', answer: 'Artificial Intelligence', wrong: ['Automatic Internet', 'Advanced Input', 'Analog Interface'], fact: 'AI is used in things like voice assistants, translation and photo apps.' },
+      { q: 'What does "RAM" stand for?', answer: 'Random Access Memory', wrong: ['Read Access Memory', 'Rapid Action Module', 'Run All Memory'], fact: 'RAM forgets everything when the computer turns off.' },
+      { q: 'Which language is mainly used to style web pages?', answer: 'CSS', wrong: ['SQL', 'Python', 'C++'], fact: 'CSS controls colors, fonts and layouts. It made this site colorful!' },
+      { q: 'Which of these is a programming language?', answer: 'JavaScript', wrong: ['Photoshop', 'Excel', 'Firefox'], fact: 'JavaScript makes web pages interactive, like this quiz.' },
+      { q: 'What does GPS help you find?', answer: 'Your location', wrong: ['Your password', 'Your Wi-Fi', 'Your battery level'], fact: 'GPS works using signals from satellites orbiting Earth.' },
+      { q: 'What does "PDF" stand for?', answer: 'Portable Document Format', wrong: ['Printed Document File', 'Public Data Format', 'Personal Document Folder'], fact: 'PDFs look the same on every device, which is why they are used for forms.' },
+      { q: 'What was the first artificial satellite sent into space?', answer: 'Sputnik 1', wrong: ['Apollo 11', 'Hubble', 'Voyager 1'], fact: 'The Soviet Union launched Sputnik 1 in 1957.' },
+      { q: 'What does "URL" stand for?', answer: 'Uniform Resource Locator', wrong: ['Universal Reference Link', 'Unique Remote Location', 'User Response Line'], fact: 'A URL is the address of a page on the web.' },
+      { q: 'Which key do you hold to type a capital letter?', answer: 'Shift', wrong: ['Ctrl', 'Alt', 'Tab'], fact: 'Caps Lock makes every letter a capital until you turn it off.' },
+      { q: 'What do you call a program you install on a phone?', answer: 'An app', wrong: ['A cookie', 'A pixel', 'A cache'], fact: "'App' is short for 'application'." },
+    ],
+  },
+];
+</script>
+  <script>
+'use strict';
+/* =========================================================
+   DailyFocus — focus training, quizzes, daily quests,
+   points, levels, a leaderboard and a store.
+   No server needed: everything is saved in this browser
+   (localStorage). Questions live in questions.js.
+   ========================================================= */
+
+/* ---------- Settings (tweak freely) ---------- */
+// Quiz
+const ROUND_SIZE = 5;              // questions per round
+const QUESTION_TIME = 15;          // seconds per question
+const POINTS_CORRECT = 10;         // base points for a right answer
+const MAX_SPEED_BONUS = 5;         // up to this many extra points for answering fast
+const STREAK_BONUS = 5;            // extra points from the 3rd right answer in a row
+const PERFECT_BONUS = 25;          // extra points for a perfect round
+// Focus Zone
+const FOCUS_LENGTHS = [5, 15, 25, 45]; // Focus Timer choices, in minutes
+const FOCUS_POINTS_PER_MIN = 2;    // Focus Timer reward per minute
+const BREATHE_POINTS = 10;         // reward for a breathing exercise
+const STROOP_TIME = 30;            // seconds per Color Clash game
+// Accounts, quests, levels
+const WELCOME_POINTS = 50;         // points every new account starts with
+const DAILY_CHEST = 50;            // bonus for claiming all 3 daily quests
+const LEVEL_STEP = 100;            // each level needs this much more XP than the last
+
+/* ---------- Store catalog ---------- */
+const CATALOG = [
+  // Power-ups: used up when you use them during a quiz
+  { id: 'fifty',  type: 'powerup', name: '50/50',         icon: '✂️', price: 30, desc: 'Removes two wrong answers.' },
+  { id: 'time',   type: 'powerup', name: '+10 Seconds',   icon: '⏱️', price: 20, desc: 'Adds 10 seconds to the clock.' },
+  { id: 'double', type: 'powerup', name: 'Double Points', icon: '💎', price: 40, desc: 'Doubles the points for one question.' },
+  // Avatars: yours forever once bought
+  { id: 'av-default', type: 'avatar', name: 'Smiley',  icon: '🙂', price: 0 },
+  { id: 'av-fox',     type: 'avatar', name: 'Fox',     icon: '🦊', price: 60 },
+  { id: 'av-panda',   type: 'avatar', name: 'Panda',   icon: '🐼', price: 60 },
+  { id: 'av-owl',     type: 'avatar', name: 'Owl',     icon: '🦉', price: 90 },
+  { id: 'av-robot',   type: 'avatar', name: 'Robot',   icon: '🤖', price: 120 },
+  { id: 'av-octopus', type: 'avatar', name: 'Octopus', icon: '🐙', price: 150 },
+  { id: 'av-unicorn', type: 'avatar', name: 'Unicorn', icon: '🦄', price: 200 },
+  { id: 'av-dragon',  type: 'avatar', name: 'Dragon',  icon: '🐉', price: 300 },
+  { id: 'av-crown',   type: 'avatar', name: 'Royalty', icon: '👑', price: 500 },
+  // Themes: change the site's colors (colors are defined in style.css)
+  { id: 'th-classic',  type: 'theme', name: 'Aurora',   key: 'aurora',   price: 0 },
+  { id: 'th-ocean',    type: 'theme', name: 'Ocean',    key: 'ocean',    price: 100 },
+  { id: 'th-sunset',   type: 'theme', name: 'Sunset',   key: 'sunset',   price: 100 },
+  { id: 'th-forest',   type: 'theme', name: 'Forest',   key: 'forest',   price: 100 },
+  { id: 'th-candy',    type: 'theme', name: 'Candy',    key: 'candy',    price: 150 },
+  { id: 'th-midnight', type: 'theme', name: 'Midnight', key: 'midnight', price: 200 },
+  // Avatar frames: a glowing ring around your avatar (styles are in style.css)
+  { id: 'fr-none',    type: 'frame', name: 'No frame', price: 0 },
+  { id: 'fr-gold',    type: 'frame', name: 'Gold',     price: 150 },
+  { id: 'fr-ice',     type: 'frame', name: 'Ice',      price: 150 },
+  { id: 'fr-fire',    type: 'frame', name: 'Fire',     price: 200 },
+  { id: 'fr-rainbow', type: 'frame', name: 'Rainbow',  price: 300 },
+  // Titles: shown next to your name and on the leaderboard
+  { id: 'ti-none',   type: 'title', name: 'No title',   price: 0 },
+  { id: 'ti-fan',    type: 'title', name: 'Focus Fan',  price: 80 },
+  { id: 'ti-whiz',   type: 'title', name: 'Quiz Whiz',  price: 120 },
+  { id: 'ti-sharp',  type: 'title', name: 'Sharp Mind', price: 160 },
+  { id: 'ti-zen',    type: 'title', name: 'Zen Master', price: 250 },
+  { id: 'ti-legend', type: 'title', name: 'Legend',     price: 400 },
+  // Win effects: play when you do something great
+  { id: 'fx-none',     type: 'effect', name: 'No effect',   icon: '🚫', price: 0 },
+  { id: 'fx-confetti', type: 'effect', name: 'Confetti',    icon: '🎉', price: 150, desc: 'Confetti rains down when you do something great.' },
+  { id: 'fx-stars',    type: 'effect', name: 'Star Shower', icon: '🌟', price: 200, desc: 'Stars fall from the sky when you do something great.' },
+];
+const POWERUPS = CATALOG.filter(i => i.type === 'powerup');
+const itemById = id => CATALOG.find(i => i.id === id);
+// What you start with, for each kind of item you can equip
+const DEFAULTS = { avatar: 'av-default', theme: 'th-classic', frame: 'fr-none', title: 'ti-none', effect: 'fx-none' };
+const frameClass = u => (u.frame && u.frame !== 'fr-none' ? 'frame-' + u.frame.slice(3) : '');
+const titleOf = u => (u.title && u.title !== 'ti-none' ? itemById(u.title).name : '');
+const achCount = u => Object.keys(u.achievements || {}).length;
+
+/* ---------- Daily quests (3 are picked each day) ---------- */
+// mode: 'sum' (default) adds up, 'max' keeps the best value, 'unique' counts different things
+const QUEST_POOL = [
+  { id: 'rounds',  group: 'quiz',  icon: '🏁', text: 'Finish 2 quiz rounds',                     event: 'round',        target: 2,  reward: 30 },
+  { id: 'correct', group: 'quiz',  icon: '✅', text: 'Answer 8 questions correctly',             event: 'correct',      target: 8,  reward: 25 },
+  { id: 'streak',  group: 'quiz',  icon: '🔥', text: 'Get 4 right answers in a row',             event: 'streak',       target: 4,  reward: 30, mode: 'max' },
+  { id: 'cats',    group: 'quiz',  icon: '🗂️', text: 'Play 2 different quiz categories',         event: 'category',     target: 2,  reward: 25, mode: 'unique' },
+  { id: 'power',   group: 'quiz',  icon: '⚡', text: 'Use a power-up during a quiz',             event: 'powerup',      target: 1,  reward: 15 },
+  { id: 'focus15', group: 'focus', icon: '⏳', text: 'Focus for 15 minutes with the Focus Timer', event: 'focusMinutes', target: 15, reward: 40, unit: 'min' },
+  { id: 'breathe', group: 'focus', icon: '🌬️', text: 'Finish a breathing exercise',             event: 'breathe',      target: 1,  reward: 15 },
+  { id: 'memory',  group: 'focus', icon: '🧩', text: 'Win a game of Memory Match',               event: 'memory',       target: 1,  reward: 20 },
+  { id: 'stroop',  group: 'focus', icon: '🎨', text: 'Score 15 or more in Color Clash',          event: 'stroop',       target: 15, reward: 30, mode: 'max', unit: 'pts' },
+  { id: 'schulte', group: 'focus', icon: '🔢', text: 'Finish Number Hunt in under 60 seconds',   event: 'schulteFast',  target: 1,  reward: 30 },
+  { id: 'acts',    group: 'focus', icon: '🎯', text: 'Complete 3 Focus Zone activities',         event: 'activity',     target: 3,  reward: 25 },
+  { id: 'seq',     group: 'focus', icon: '🔷', text: 'Reach level 5 in Sequence Memory',         event: 'sequence',     target: 5,  reward: 25, mode: 'max' },
+  { id: 'react',   group: 'focus', icon: '⚡', text: 'Finish a Reaction Time test',              event: 'reaction',     target: 1,  reward: 15 },
+  { id: 'odd',     group: 'focus', icon: '👀', text: 'Find 10 in one game of Odd One Out',       event: 'odd',          target: 10, reward: 25, mode: 'max' },
+];
+const questDef = id => QUEST_POOL.find(q => q.id === id);
+
+/* ---------- Focus Zone ---------- */
+const ACTIVITIES = [
+  { id: 'timer',   icon: '⏳', name: 'Focus Timer',   blurb: 'Pick a length, then stay on task until the timer ends.' },
+  { id: 'breathe', icon: '🌬️', name: 'Box Breathing', blurb: 'One calm minute of slow breathing. Great before studying or a test.' },
+  { id: 'memory',  icon: '🧩', name: 'Memory Match',  blurb: 'Flip cards to find all 8 pairs. Trains your working memory.' },
+  { id: 'stroop',  icon: '🎨', name: 'Color Clash',   blurb: 'Pick the ink color, not the word. Trains attention control.' },
+  { id: 'schulte', icon: '🔢', name: 'Number Hunt',   blurb: 'Find 1 to 25 in order, fast. Trains visual focus and scanning.' },
+  { id: 'sequence', icon: '🔷', name: 'Sequence Memory', blurb: 'Watch the tiles light up, then repeat the pattern. Trains short-term memory.' },
+  { id: 'reaction', icon: '⚡', name: 'Reaction Time',   blurb: 'Click the moment the box turns green. Trains alertness.' },
+  { id: 'odd',      icon: '👀', name: 'Odd One Out',     blurb: 'Spot the one emoji that is different. Trains visual attention.' },
+];
+const act = id => ACTIVITIES.find(a => a.id === id);
+
+// Games that Quick Play can pick from
+const QUICK_GAMES = [
+  { id: 'quiz',    icon: '🧠', name: 'Quiz round',   start: cat => startQuiz(cat.id) },
+  { id: 'memory',  icon: '🧩', name: 'Memory Match', start: () => openActivity('memory') },
+  { id: 'stroop',  icon: '🎨', name: 'Color Clash',  start: () => openActivity('stroop') },
+  { id: 'schulte', icon: '🔢', name: 'Number Hunt',  start: () => openActivity('schulte') },
+  { id: 'sequence', icon: '🔷', name: 'Sequence Memory', start: () => openActivity('sequence') },
+  { id: 'reaction', icon: '⚡', name: 'Reaction Time',   start: () => openActivity('reaction') },
+  { id: 'odd',      icon: '👀', name: 'Odd One Out',     start: () => openActivity('odd') },
+];
+
+const FOCUS_TIPS = [
+  'Put your phone in another room while you work. Even a silent phone on the desk pulls at your attention.',
+  'Work in short blocks (like 25 minutes), then take a 5-minute break away from the screen.',
+  'Before you start, write down the one thing you want to finish in this session.',
+  'Close the tabs and apps you don\'t need. Fewer things on screen means fewer distractions.',
+  'A minute of slow breathing can calm you down before a test or a hard task.',
+  'If a distracting thought pops up, write it down for later and go straight back to work.',
+  'Drink some water and stretch between focus sessions. A tired body makes a tired mind.',
+];
+
+const MEMORY_EMOJI = ['🍎', '🚀', '🎸', '🐢', '⚽', '🌈', '🍩', '🦋', '🎈', '🌵', '🍕', '🐳'];
+const STROOP_COLORS = [
+  { name: 'Red',    hex: '#ef4444', text: '#fff' },
+  { name: 'Blue',   hex: '#3b82f6', text: '#fff' },
+  { name: 'Green',  hex: '#22c55e', text: '#fff' },
+  { name: 'Yellow', hex: '#facc15', text: '#422006' },
+];
+
+// Odd One Out: pairs of look-alike emoji (one of each grid is the odd one)
+const ODD_TIME = 30;
+const ODD_PAIRS = [
+  ['😀', '😃'], ['🙂', '🙃'], ['😺', '😸'], ['🍎', '🍅'], ['🌲', '🌳'], ['🚗', '🚕'],
+  ['🌑', '🌚'], ['🐶', '🐺'], ['⭐', '🌟'], ['🍪', '🍩'], ['📕', '📗'], ['🕐', '🕑'], ['🐭', '🐹'],
+];
+
+/* ---------- Achievements (each one pays points once) ---------- */
+const ACHIEVEMENTS = [
+  { id: 'first-quiz',  icon: '🏁', name: 'First Steps',        desc: 'Finish your first quiz round',                     reward: 10,  test: u => u.stats.quizzes >= 1 },
+  { id: 'first-focus', icon: '⏳', name: 'In the Zone',        desc: 'Finish a Focus Timer session',                     reward: 15,  test: u => u.focus.sessions >= 1 },
+  { id: 'first-buy',   icon: '🛍️', name: 'Shopper',            desc: 'Buy something in the store',                       reward: 10,  test: u => u.purchases >= 1 },
+  { id: 'chest',       icon: '🎁', name: 'Quest Complete',     desc: 'Open a daily chest',                               reward: 20,  test: u => u.bestStreak >= 1 || u.dayStreak >= 1 },
+  { id: 'perfect',     icon: '💯', name: 'Perfectionist',      desc: 'Get a perfect quiz round',                         reward: 25,  test: u => u.stats.perfects >= 1 },
+  { id: 'correct-50',  icon: '🧠', name: 'Big Brain',          desc: 'Answer 50 quiz questions correctly',               reward: 40,  test: u => u.stats.correct >= 50 },
+  { id: 'all-cats',    icon: '🗺️', name: 'Explorer',           desc: 'Play every quiz category',                         reward: 30,  test: u => CATEGORIES.every(c => u.stats.best[c.id] !== undefined) },
+  { id: 'rounds-25',   icon: '🎓', name: 'Quiz Master',        desc: 'Finish 25 quiz rounds',                            reward: 50,  test: u => u.stats.quizzes >= 25 },
+  { id: 'focus-100',   icon: '🔥', name: 'Deep Focus',         desc: 'Focus for 100 minutes in total',                   reward: 50,  test: u => u.focus.minutes >= 100 },
+  { id: 'clean-25',    icon: '🧘', name: 'Zero Distractions',  desc: 'Finish a 25+ minute focus session without leaving the page', reward: 40, test: u => u.focus.clean >= 1 },
+  { id: 'all-acts',    icon: '🎯', name: 'Well-Rounded',       desc: 'Try every Focus Zone activity',                    reward: 40,  test: u => ACTIVITIES.every(x => u.focus.played[x.id]) },
+  { id: 'memory-10',   icon: '🧩', name: 'Photographic',       desc: 'Win Memory Match in 10 moves or fewer',            reward: 30,  test: u => u.focus.best.memory > 0 && u.focus.best.memory <= 10 },
+  { id: 'stroop-20',   icon: '🎨', name: 'Color Master',       desc: 'Score 20 or more in Color Clash',                  reward: 30,  test: u => u.focus.best.stroop >= 20 },
+  { id: 'hunt-30',     icon: '🔢', name: 'Eagle Eye',          desc: 'Finish Number Hunt in under 30 seconds',           reward: 30,  test: u => u.focus.best.schulte > 0 && u.focus.best.schulte < 30 },
+  { id: 'seq-8',       icon: '🔷', name: 'Pattern Pro',        desc: 'Reach level 8 in Sequence Memory',                 reward: 30,  test: u => u.focus.best.sequence >= 8 },
+  { id: 'react-300',   icon: '⚡', name: 'Lightning Reflexes', desc: 'Average under 300 ms in Reaction Time',            reward: 30,  test: u => u.focus.best.reaction > 0 && u.focus.best.reaction < 300 },
+  { id: 'odd-15',      icon: '👀', name: 'Sharp Eyes',         desc: 'Find 15 in one game of Odd One Out',               reward: 30,  test: u => u.focus.best.odd >= 15 },
+  { id: 'streak-7',    icon: '📅', name: 'One Week Strong',    desc: 'Finish all daily quests 7 days in a row',          reward: 75,  test: u => Math.max(u.bestStreak, u.dayStreak) >= 7 },
+  { id: 'level-5',     icon: '⭐', name: 'Rising Star',        desc: 'Reach level 5',                                    reward: 50,  test: u => levelOf(u.totalEarned) >= 5 },
+  { id: 'level-10',    icon: '🌟', name: 'Superstar',          desc: 'Reach level 10',                                   reward: 100, test: u => levelOf(u.totalEarned) >= 10 },
+];
+
+/* ---------- Colors for the gradient cards ---------- */
+const PALETTE = [
+  ['#ec4899', '#f97316'], // pink → orange
+  ['#7c3aed', '#3b82f6'], // violet → blue
+  ['#0d9488', '#16a34a'], // teal → green
+  ['#f97316', '#e11d48'], // orange → rose
+  ['#c026d3', '#7c3aed'], // magenta → violet
+  ['#0284c7', '#0d9488'], // sky → teal
+];
+const grad = i => {
+  const [a, b] = PALETTE[i % PALETTE.length];
+  return `--c1:${a};--c2:${b}`;
+};
+
+/* ---------- Helpers ---------- */
+const $ = sel => document.querySelector(sel);
+const app = $('#app');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const roundLength = cat => Math.min(ROUND_SIZE, cat.questions.length);
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+const dayKey = (d = new Date()) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+function yesterdayKey() {
+  const d = new Date();
+  d.setDate(d.getDate() - 1);
+  return dayKey(d);
+}
+function timeToMidnight() {
+  const now = new Date();
+  const midnight = new Date(now);
+  midnight.setHours(24, 0, 0, 0);
+  const mins = Math.ceil((midnight - now) / 60000);
+  return mins >= 60 ? `${Math.floor(mins / 60)}h ${mins % 60}m` : `${mins}m`;
+}
+
+// Same seed → same "random" numbers, so everyone gets fixed quests for the day
+function seededRandom(seed) {
+  let h = 2166136261;
+  for (const ch of seed) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }
+  return () => {
+    h ^= h << 13; h ^= h >>> 17; h ^= h << 5;
+    return (h >>> 0) / 4294967296;
+  };
+}
+
+// Levels: level 2 at 100 XP, 3 at 300, 4 at 600, 5 at 1000 ...
+const levelOf = xp => Math.floor((1 + Math.sqrt(1 + (8 * xp) / LEVEL_STEP)) / 2);
+const levelStart = lv => (LEVEL_STEP * lv * (lv - 1)) / 2;
+
+// Toasts are queued so they never cover each other
+const toastQueue = [];
+function toast(msg) {
+  toastQueue.push(msg);
+  if (toastQueue.length === 1) showToast();
+}
+function showToast() {
+  const t = $('#toast');
+  t.textContent = toastQueue[0];
+  t.classList.add('show');
+  setTimeout(() => {
+    t.classList.remove('show');
+    setTimeout(() => {
+      toastQueue.shift();
+      if (toastQueue.length) showToast();
+    }, 250);
+  }, 2300);
+}
+
+// A button that needs two clicks (for quitting things)
+function armTwoStep(btn, label, action) {
+  btn.onclick = () => {
+    if (btn.dataset.armed) return action();
+    btn.dataset.armed = 'yes';
+    btn.textContent = 'Sure? Click again';
+    setTimeout(() => {
+      if (btn.isConnected) { delete btn.dataset.armed; btn.textContent = label; }
+    }, 3000);
+  };
+}
+
+/* ---------- Sound effects (made in code, no audio files needed) ---------- */
+// Browsers only allow sound after your first click or key press on the page.
+let audioCtx = null;
+function audio() {
+  if (!soundOn || volume < 0.02) return null;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx.state === 'running' ? audioCtx : null;
+  } catch { return null; }
+}
+
+// A little "pop" when you hover over buttons and cards
+let lastPop = 0;
+function popSound() {
+  const ctx = audio();
+  if (!ctx || performance.now() - lastPop < 50) return;
+  lastPop = performance.now();
+  const t = ctx.currentTime;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(820 + Math.random() * 160, t); // tiny pitch change so it feels lively
+  osc.frequency.exponentialRampToValueAtTime(300, t + 0.08);
+  gain.gain.setValueAtTime(0.0001, t);
+  gain.gain.exponentialRampToValueAtTime(0.15 * volume, t + 0.006);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+  osc.connect(gain).connect(ctx.destination);
+  osc.start(t);
+  osc.stop(t + 0.1);
+}
+
+// A short "ding" when a focus session ends
+function chime() {
+  const ctx = audio();
+  if (!ctx) return;
+  try {
+    [523.25, 659.25, 783.99].forEach((freq, i) => {
+      const t0 = ctx.currentTime + i * 0.15;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.exponentialRampToValueAtTime(0.2 * volume, t0 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.6);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(t0);
+      osc.stop(t0 + 0.65);
+    });
+  } catch { /* sound is optional */ }
+}
+
+// Desktop notification (only if you turned it on in Settings and allowed it)
+function notify(title, body) {
+  if (!notifyOn || !('Notification' in window) || Notification.permission !== 'granted') return;
+  try { new Notification(title, { body }); } catch { /* not allowed here */ }
+}
+
+/* ---------- Ambient background sounds for the Focus Timer (made in code) ---------- */
+const AMBIENTS = [
+  { id: 'none',  icon: '🔇', name: 'Silence' },
+  { id: 'rain',  icon: '🌧️', name: 'Rain' },
+  { id: 'ocean', icon: '🌊', name: 'Ocean' },
+  { id: 'fire',  icon: '🔥', name: 'Fireplace' },
+  { id: 'white', icon: '📻', name: 'White noise' },
+];
+let ambient = null;        // the background sound playing right now
+let ambientWanted = null;  // what the running focus session wants to hear
+
+function noiseBuffer(ctx, kind) {
+  const seconds = 8;
+  const len = ctx.sampleRate * seconds;
+  const buffer = ctx.createBuffer(1, len, ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+  let last = 0;
+  for (let i = 0; i < len; i++) {
+    const white = Math.random() * 2 - 1;
+    if (kind === 'white') { data[i] = white; continue; }
+    last = (last + 0.02 * white) / 1.02; // "brown" noise: deep and soft
+    data[i] = last * 3.5;
+  }
+  if (kind !== 'white') { // remove drift so the loop point doesn't click
+    const drift = data[len - 1] - data[0];
+    for (let i = 0; i < len; i++) data[i] -= drift * (i / len);
+  }
+  if (kind === 'fire') { // sprinkle in little crackles
+    for (let k = 0; k < seconds * 6; k++) {
+      const start = Math.floor(Math.random() * (len - 400));
+      const size = 0.3 + Math.random() * 0.6;
+      const length = 60 + Math.floor(Math.random() * 300);
+      for (let j = 0; j < length; j++) data[start + j] += (Math.random() * 2 - 1) * size * (1 - j / length);
+    }
+  }
+  return buffer;
+}
+
+function playAmbient(id, previewMs = 0) {
+  stopAmbient();
+  if (!id || id === 'none') return;
+  const ctx = audio();
+  if (!ctx) return;
+  const src = ctx.createBufferSource();
+  src.buffer = noiseBuffer(ctx, id === 'rain' || id === 'white' ? 'white' : id === 'fire' ? 'fire' : 'brown');
+  src.loop = true;
+  let node = src;
+  const filter = (type, freq) => {
+    const f = ctx.createBiquadFilter();
+    f.type = type;
+    f.frequency.value = freq;
+    node.connect(f);
+    node = f;
+  };
+  let level;
+  if (id === 'rain') { filter('highpass', 600); filter('lowpass', 5000); level = 0.16; }
+  else if (id === 'ocean') { filter('lowpass', 700); level = 0.45; }
+  else if (id === 'fire') { filter('lowpass', 4000); level = 0.35; }
+  else { filter('lowpass', 9000); level = 0.07; }
+  const out = ctx.createGain();
+  node.connect(out).connect(ctx.destination);
+  const now = ctx.currentTime;
+  out.gain.setValueAtTime(0.0001, now);
+  out.gain.linearRampToValueAtTime(level * volume, now + 1.2); // gentle fade in
+  let lfo = null;
+  if (id === 'ocean') { // slow swells, like waves
+    lfo = ctx.createOscillator();
+    lfo.frequency.value = 0.09;
+    const depth = ctx.createGain();
+    depth.gain.value = level * volume * 0.6;
+    lfo.connect(depth).connect(out.gain);
+    lfo.start();
+  }
+  src.start();
+  const previewTimer = previewMs ? setTimeout(stopAmbient, previewMs) : null;
+  ambient = {
+    stop() {
+      clearTimeout(previewTimer);
+      const t = ctx.currentTime;
+      out.gain.cancelScheduledValues(t);
+      out.gain.setValueAtTime(out.gain.value, t);
+      out.gain.linearRampToValueAtTime(0.0001, t + 0.4);
+      src.stop(t + 0.45);
+      if (lfo) lfo.stop(t + 0.45);
+    },
+  };
+}
+
+function stopAmbient() {
+  if (ambient) { const a = ambient; ambient = null; a.stop(); }
+}
+
+/* ---------- Win effects (confetti / stars) ---------- */
+function celebrate(effectId) {
+  const id = effectId || (me && me.effect);
+  if (!id || id === 'fx-none' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!effectId && Date.now() - (celebrate.last || 0) < 1500) return; // don't stack them
+  celebrate.last = Date.now();
+  const colors = ['#f43f5e', '#f59e0b', '#22c55e', '#3b82f6', '#a855f7', '#ec4899'];
+  const stars = ['⭐', '✨', '🌟'];
+  const layer = document.createElement('div');
+  layer.className = 'fx-layer';
+  layer.innerHTML = Array.from({ length: id === 'fx-stars' ? 40 : 80 }, (_, i) => {
+    const style = `left:${(Math.random() * 100).toFixed(1)}%;animation-delay:${(Math.random() * 0.6).toFixed(2)}s;`
+      + `animation-duration:${(1.8 + Math.random() * 1.4).toFixed(2)}s;--drift:${Math.round((Math.random() - 0.5) * 240)}px;--spin:${Math.round(Math.random() * 900)}deg`;
+    return id === 'fx-stars'
+      ? `<span class="fx-star" style="${style}">${stars[i % stars.length]}</span>`
+      : `<span class="fx-confetti" style="${style};background:${colors[i % colors.length]}"></span>`;
+  }).join('');
+  document.body.appendChild(layer);
+  setTimeout(() => layer.remove(), 3800);
+}
+
+/* ---------- State ---------- */
+const USERS_KEY = 'dailyfocus.users';
+const SESSION_KEY = 'dailyfocus.session';
+const SOUND_KEY = 'dailyfocus.sound';
+const VOLUME_KEY = 'dailyfocus.volume';
+const NOTIFY_KEY = 'dailyfocus.notify';
+
+// The site used to be called QuizQuest: copy old saves over once so accounts keep working.
+if (!localStorage.getItem('dailyfocus.migrated')) {
+  for (const k of ['users', 'session']) {
+    const old = localStorage.getItem('quizquest.' + k);
+    if (old !== null && localStorage.getItem('dailyfocus.' + k) === null) localStorage.setItem('dailyfocus.' + k, old);
+  }
+  localStorage.setItem('dailyfocus.migrated', 'yes');
+}
+
+let soundOn = localStorage.getItem(SOUND_KEY) !== 'off';
+const savedVolume = Number(localStorage.getItem(VOLUME_KEY) ?? 70);
+let volume = Number.isFinite(savedVolume) ? Math.min(1, Math.max(0, savedVolume / 100)) : 0.7; // 0–1
+let notifyOn = localStorage.getItem(NOTIFY_KEY) === 'on';
+let screen = 'auth';      // which screen is showing (used by keyboard shortcuts)
+let boardId = 'points';   // which leaderboard is showing
+let statsView = 'focus';  // which 7-day chart is showing
+let me = null;       // the logged-in player
+let quiz = null;     // the quiz round in progress
+let timerId = null;  // quiz question timer
+let cleanup = null;  // stops whichever focus activity is running
+
+/* ---------- Accounts (saved in localStorage) ---------- */
+function loadUsers() {
+  try { return JSON.parse(localStorage.getItem(USERS_KEY)) || {}; }
+  catch { return {}; }
+}
+
+function findUser(name) {
+  const u = loadUsers()[name.trim().toLowerCase()];
+  return u ? normalize(u) : null;
+}
+
+function saveMe() {
+  checkAchievements();
+  const users = loadUsers();
+  users[me.username.toLowerCase()] = me;
+  localStorage.setItem(USERS_KEY, JSON.stringify(users));
+  updateTopbar();
+}
+
+function blankUser(username) {
+  return {
+    username, salt: '', passHash: '',
+    points: WELCOME_POINTS, totalEarned: 0,
+    stats: { quizzes: 0, correct: 0, answered: 0, perfects: 0, best: {}, cats: {} },
+    focus: { minutes: 0, sessions: 0, breaths: 0, clean: 0, lastLength: 25, ambient: 'none', played: {}, best: {} },
+    inventory: { fifty: 0, time: 0, double: 0 },
+    owned: Object.values(DEFAULTS),
+    ...DEFAULTS, // avatar, theme, frame, title, effect
+    achievements: {}, purchases: 0,
+    daily: null, dayStreak: 0, lastAllDoneDay: null, bestStreak: 0,
+    history: {},      // per day: points, focus minutes, games, answered, correct, chest
+    lastBackup: null,
+  };
+}
+
+// Fills in anything missing from older saves, so new features don't break old accounts.
+function normalize(u) {
+  const base = blankUser(u.username);
+  const user = {
+    ...base, ...u,
+    stats: { ...base.stats, ...u.stats },
+    focus: { ...base.focus, ...u.focus },
+    inventory: { ...base.inventory, ...u.inventory },
+  };
+  user.owned = [...new Set([...base.owned, ...user.owned])];
+  for (const [slot, fallback] of Object.entries(DEFAULTS)) {
+    const item = itemById(user[slot]);
+    if (!item || item.type !== slot) user[slot] = fallback;
+  }
+  return user;
+}
+
+async function hashPassword(password, salt) {
+  const bytes = new TextEncoder().encode(salt + ':' + password);
+  if (window.crypto && crypto.subtle) {
+    const digest = await crypto.subtle.digest('SHA-256', bytes);
+    return [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+  // Fallback for browsers that block crypto.subtle on non-HTTPS pages
+  let h = 0x811c9dc5;
+  for (const b of bytes) { h ^= b; h = Math.imul(h, 0x01000193); }
+  return 'fnv-' + (h >>> 0).toString(16);
+}
+
+function randomSalt() {
+  return [...crypto.getRandomValues(new Uint8Array(12))].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function signUp(username, password) {
+  username = username.trim();
+  if (!/^[A-Za-z0-9_]{3,16}$/.test(username)) throw new Error('Username must be 3–16 letters, numbers or _.');
+  if (password.length < 4) throw new Error('Password must be at least 4 characters.');
+  if (findUser(username)) throw new Error('That username is already taken.');
+  const user = blankUser(username);
+  user.salt = randomSalt();
+  user.passHash = await hashPassword(password, user.salt);
+  me = user;
+  saveMe();
+  startSession();
+  toast(`Welcome! Here are ⭐ ${WELCOME_POINTS} points to get you started.`);
+}
+
+async function logIn(username, password) {
+  if (!username.trim() || !password) throw new Error('Enter your username and password.');
+  const user = findUser(username);
+  if (!user || user.passHash !== await hashPassword(password, user.salt)) throw new Error('Wrong username or password.');
+  me = user;
+  startSession();
+  toast(`Welcome back, ${me.username}!`);
+}
+
+function startSession() {
+  localStorage.setItem(SESSION_KEY, me.username.toLowerCase());
+  applyTheme();
+  saveMe(); // also unlocks any achievements earned before they existed
+  go('home');
+}
+
+function logOut() {
+  stopEverything();
+  me = null;
+  localStorage.removeItem(SESSION_KEY);
+  applyTheme();
+  renderAuth();
+}
+
+/* ---------- Points, levels & daily quests ---------- */
+function award(pts) {
+  if (pts <= 0) return;
+  const before = levelOf(me.totalEarned);
+  me.points += pts;
+  me.totalEarned += pts;
+  logDay('points', pts);
+  const after = levelOf(me.totalEarned);
+  if (after > before) {
+    toast(`🎉 Level up! You reached level ${after}.`);
+    celebrate();
+  }
+}
+
+// Unlocks any achievements you've earned (called every time your progress is saved)
+function checkAchievements() {
+  if (!me) return;
+  const fresh = [];
+  for (let pass = 0; pass < 3; pass++) { // rewards can push you into a level achievement
+    const now = ACHIEVEMENTS.filter(a => !me.achievements[a.id] && a.test(me));
+    if (!now.length) break;
+    now.forEach(a => {
+      me.achievements[a.id] = Date.now();
+      fresh.push(a);
+      award(a.reward);
+    });
+  }
+  if (!fresh.length) return;
+  const total = fresh.reduce((sum, a) => sum + a.reward, 0);
+  toast(fresh.length === 1
+    ? `🏅 Achievement unlocked: ${fresh[0].name}! +${total} ⭐`
+    : `🏅 ${fresh.length} achievements unlocked! +${total} ⭐`);
+  celebrate();
+}
+
+// Adds to today's numbers for the Progress page (keeps the last 120 days)
+function logDay(field, amount = 1) {
+  const today = dayKey();
+  const entry = me.history[today] || (me.history[today] = {});
+  entry[field] = (entry[field] || 0) + amount;
+  const days = Object.keys(me.history).sort();
+  days.slice(0, Math.max(0, days.length - 120)).forEach(d => delete me.history[d]);
+}
+
+// Makes sure today's 3 quests exist (1 quiz, 1 focus, 1 random). Returns true if new ones were made.
+function ensureDaily() {
+  const today = dayKey();
+  if (me.daily && me.daily.date === today && me.daily.quests.every(q => questDef(q.id))) return false;
+  const rnd = seededRandom(today + me.username.toLowerCase());
+  const pick = list => list.splice(Math.floor(rnd() * list.length), 1)[0];
+  const quizQuests = QUEST_POOL.filter(q => q.group === 'quiz');
+  const focusQuests = QUEST_POOL.filter(q => q.group === 'focus');
+  const chosen = [pick(quizQuests), pick(focusQuests)];
+  chosen.push(pick([...quizQuests, ...focusQuests]));
+  me.daily = {
+    date: today,
+    quests: chosen.map(q => ({ id: q.id, progress: 0, seen: [], claimed: false })),
+    chestClaimed: false,
+  };
+  return true;
+}
+
+// Called by the games whenever something quest-worthy happens
+function track(event, amount = 1, value = null) {
+  if (!me) return;
+  ensureDaily();
+  if (event === 'activity' || event === 'round') logDay('games');
+  if (event === 'activity' && value) me.focus.played[value] = 1; // for the "try everything" achievement
+  for (const qs of me.daily.quests) {
+    const def = questDef(qs.id);
+    if (def.event !== event || qs.claimed) continue;
+    const wasDone = qs.progress >= def.target;
+    if (def.mode === 'max') {
+      qs.progress = Math.max(qs.progress, amount);
+    } else if (def.mode === 'unique') {
+      if (!qs.seen.includes(value)) qs.seen.push(value);
+      qs.progress = qs.seen.length;
+    } else {
+      qs.progress += amount;
+    }
+    if (!wasDone && qs.progress >= def.target) toast(`🎯 Quest complete! Claim your ⭐ ${def.reward} on Home.`);
+  }
+  saveMe();
+}
+
+function claimableCount() {
+  if (!me || !me.daily || me.daily.date !== dayKey()) return 0;
+  const quests = me.daily.quests;
+  const ready = quests.filter(q => !q.claimed && q.progress >= questDef(q.id).target).length;
+  return ready + (quests.every(q => q.claimed) && !me.daily.chestClaimed ? 1 : 0);
+}
+
+function claimQuest(i) {
+  const qs = me.daily.quests[i];
+  const def = questDef(qs.id);
+  if (qs.claimed || qs.progress < def.target) return;
+  qs.claimed = true;
+  award(def.reward);
+  saveMe();
+  renderHome();
+}
+
+function openChest() {
+  if (me.daily.chestClaimed || !me.daily.quests.every(q => q.claimed)) return;
+  me.daily.chestClaimed = true;
+  me.dayStreak = me.lastAllDoneDay === yesterdayKey() ? me.dayStreak + 1 : 1;
+  me.lastAllDoneDay = dayKey();
+  me.bestStreak = Math.max(me.bestStreak || 0, me.dayStreak);
+  logDay('chest');
+  award(DAILY_CHEST);
+  saveMe();
+  toast(`🎁 +${DAILY_CHEST} points! Day streak: ${me.dayStreak}`);
+  celebrate();
+  renderHome();
+}
+
+// The day streak only counts if you finished all quests today or yesterday
+const streakOf = u =>
+  (u.lastAllDoneDay === dayKey() || u.lastAllDoneDay === yesterdayKey()) ? u.dayStreak : 0;
+const currentStreak = () => streakOf(me);
+
+/* ---------- Layout & navigation ---------- */
+function applyTheme() {
+  document.documentElement.dataset.theme = me ? itemById(me.theme).key : 'aurora';
+}
+
+let shownPoints = null;
+function updateTopbar(activeView) {
+  $('#topbar').hidden = !me;
+  if (!me) { shownPoints = null; return; }
+  $('#userAvatar').textContent = itemById(me.avatar).icon;
+  $('#userAvatar').className = 'avatar av ' + frameClass(me);
+  $('#userName').textContent = me.username;
+  $('#pointsVal').textContent = me.points;
+  $('#levelPill').textContent = `Lv ${levelOf(me.totalEarned)}`;
+  const ready = claimableCount();
+  const dot = $('#questDot');
+  dot.hidden = !ready;
+  dot.textContent = ready;
+  if (shownPoints !== null && shownPoints !== me.points) {
+    const pill = $('#pointsPill');
+    pill.classList.remove('bump');
+    void pill.offsetWidth; // restart the animation
+    pill.classList.add('bump');
+  }
+  shownPoints = me.points;
+  if (activeView !== undefined) {
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.go === activeView));
+  }
+}
+
+// While locked (quiz round or focus session), the menu can't be used
+const lock = on => document.body.classList.toggle('locked', on);
+const isLocked = () => document.body.classList.contains('locked');
+
+function stopActivity() {
+  if (cleanup) { const fn = cleanup; cleanup = null; fn(); }
+}
+function stopEverything() {
+  stopActivity();
+  stopTimer();
+  stopAmbient();
+  ambientWanted = null;
+  quiz = null;
+  lock(false);
+}
+
+function go(view) {
+  stopEverything();
+  if (!me) return renderAuth();
+  updateTopbar(view);
+  const screens = {
+    home: renderHome, quiz: renderQuizMenu, focus: renderFocus, ranks: renderLeaderboard,
+    stats: renderStats, store: renderStore, settings: renderSettings,
+  };
+  screen = screens[view] ? view : 'home';
+  screens[screen]();
+  window.scrollTo(0, 0);
+}
+
+// Any element with data-go="home|quiz|focus|ranks|store" works as a link,
+// and any element with data-quick starts Quick Play
+document.addEventListener('click', e => {
+  if (!me || isLocked()) return;
+  const link = e.target.closest('[data-go]');
+  if (link) return go(link.dataset.go);
+  if (e.target.closest('[data-quick]')) quickPlay();
+});
+$('#logoutBtn').onclick = logOut;
+
+// Sound: unlock on the first click/key, pop on hover, and the 🔊 mute button
+document.addEventListener('pointerdown', () => audio(), true);
+document.addEventListener('keydown', () => audio(), true);
+const HOVER_POP = '.tile, .nav-btn, .btn, .option, .item, .choice, .powerup, .tab, .brand, .board-tab, .icon-btn, .streak-chip, .quick-card, .chip';
+document.addEventListener('mouseover', e => {
+  const el = e.target.closest(HOVER_POP);
+  if (el && !el.disabled && !el.contains(e.relatedTarget)) popSound();
+});
+function updateSoundBtn() {
+  const b = $('#soundBtn');
+  b.textContent = soundOn ? '🔊' : '🔇';
+  b.title = soundOn ? 'Sound is on (click to mute)' : 'Sound is off (click to turn on)';
+}
+function setSound(on) {
+  soundOn = on;
+  localStorage.setItem(SOUND_KEY, on ? 'on' : 'off');
+  updateSoundBtn();
+  if (!on) stopAmbient();
+  else if (ambientWanted) playAmbient(ambientWanted); // resume focus-session background sound
+  const toggle = $('#soundToggle'); // the switch on the Settings page, if it's open
+  if (toggle) toggle.checked = on;
+  popSound();
+}
+$('#soundBtn').onclick = () => setSound(!soundOn);
+updateSoundBtn();
+
+// Keyboard shortcuts (ignored while typing in a box)
+document.addEventListener('keydown', e => {
+  const typing = e.target instanceof Element && e.target.closest('input, textarea, select');
+  if (!me || e.ctrlKey || e.metaKey || e.altKey || typing) return;
+  const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+  if (key === 'Escape') {
+    if (isLocked()) return; // never quit a quiz round or focus session by accident
+    if (screen === 'activity') go('focus');
+    else if (screen !== 'home') go('home');
+  } else if (key === 'q') {
+    if (!isLocked() && !cleanup) quickPlay(); // not in the middle of a game
+  } else if (key === 'm') {
+    setSound(!soundOn);
+  } else if (key === '?') {
+    toast('⌨️ ' + SHORTCUTS.map(([k, what]) => `${k}: ${what}`).join(' · '));
+  }
+});
+
+/* ---------- Login / sign-up screen ---------- */
+function renderAuth(mode = 'login', name = '') {
+  screen = 'auth';
+  updateTopbar();
+  const signup = mode === 'signup';
+  app.innerHTML = `
+    <section class="auth">
+      <div class="auth-hero">
+        <div class="logo">☀️</div>
+        <h1><span class="gradient-text">DailyFocus</span></h1>
+        <p class="muted">Train your focus every day with focus games, quizzes and daily quests. Earn points, climb the leaderboard and spend them in the store.</p>
+        <div class="feature-chips">
+          <span style="${grad(2)}">🎯 Focus games</span>
+          <span style="${grad(1)}">🧠 Quizzes</span>
+          <span style="${grad(0)}">📅 Daily quests</span>
+          <span style="${grad(3)}">🏆 Leaderboard</span>
+          <span style="${grad(4)}">🛍️ Store</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="tabs">
+          <button class="tab ${signup ? '' : 'active'}" data-mode="login" type="button">Log in</button>
+          <button class="tab ${signup ? 'active' : ''}" data-mode="signup" type="button">Sign up</button>
+        </div>
+        <form id="authForm" novalidate>
+          <label>Username
+            <input name="username" value="${esc(name)}" autocomplete="username" maxlength="16">
+          </label>
+          <label>Password
+            <input name="password" type="password" autocomplete="${signup ? 'new-password' : 'current-password'}">
+          </label>
+          <p class="error" id="authError" role="alert"></p>
+          <button class="btn primary block" type="submit">${signup ? 'Create account' : 'Log in'}</button>
+        </form>
+        <p class="hint muted small">${signup
+          ? `New accounts start with ⭐ ${WELCOME_POINTS} points.`
+          : 'New here? Switch to <b>Sign up</b> to create an account.'}</p>
+      </div>
+      <div class="auth-extra">
+        <button class="link-btn" id="authImport" type="button">📂 Moving from another computer? Load a save file</button>
+        <input type="file" id="authImportFile" accept=".json,application/json" hidden>
+        <div id="authImportPreview"></div>
+      </div>
+    </section>`;
+
+  const form = $('#authForm');
+  app.querySelectorAll('.tab').forEach(t => t.onclick = () => renderAuth(t.dataset.mode, form.username.value));
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const btn = form.querySelector('[type=submit]');
+    btn.disabled = true;
+    try {
+      await (signup ? signUp : logIn)(form.username.value, form.password.value);
+    } catch (err) {
+      $('#authError').textContent = err.message;
+      btn.disabled = false;
+    }
+  };
+  (name ? form.password : form.username).focus();
+  $('#authImport').onclick = () => $('#authImportFile').click();
+  $('#authImportFile').onchange = e => {
+    if (e.target.files[0]) showImportPreview(e.target.files[0], $('#authImportPreview'));
+    e.target.value = '';
+  };
+}
+
+/* ---------- Home ---------- */
+function renderHome() {
+  if (ensureDaily()) saveMe();
+  const lv = levelOf(me.totalEarned);
+  const from = levelStart(lv);
+  const to = levelStart(lv + 1);
+  const xpPct = Math.round(((me.totalEarned - from) / (to - from)) * 100);
+  const streak = currentStreak();
+  const rank = pointsRank();
+  const s = me.stats;
+  const accuracy = s.answered ? Math.round((s.correct / s.answered) * 100) + '%' : '—';
+
+  app.innerHTML = `
+    <section class="hero">
+      <div class="hero-avatar av ${frameClass(me)}">${itemById(me.avatar).icon}</div>
+      <div class="hero-main">
+        <h1>Hi, ${esc(me.username)}!${titleOf(me) ? ` <span class="title-pill">${esc(titleOf(me))}</span>` : ''}</h1>
+        <div class="level-row">
+          <span class="level-badge">Level ${lv}</span>
+          <span class="small">${me.totalEarned - from} / ${to - from} XP to level ${lv + 1}</span>
+        </div>
+        <div class="xp"><div style="width:${xpPct}%"></div></div>
+      </div>
+      <div class="hero-chips">
+        <div class="streak-chip" title="Days in a row you finished all daily quests">🔥 ${plural(streak, 'day')} streak</div>
+        <button class="streak-chip" data-go="ranks" type="button" title="Your rank by points earned">🏆 Rank #${rank.place} of ${rank.total}</button>
+        <button class="streak-chip" data-go="stats" type="button" title="Achievements unlocked">🏅 ${achCount(me)}/${ACHIEVEMENTS.length} badges</button>
+      </div>
+    </section>
+
+    <button class="quick-card" data-quick type="button">
+      <span class="quick-dice">🎲</span>
+      <span class="quick-text">
+        <b>Quick Play</b>
+        <span>Can't decide? Get a random game: a quiz, Memory Match, Color Clash or Number Hunt.</span>
+      </span>
+      <span class="quick-go">Play →</span>
+    </button>
+
+    <section class="card quests">
+      <div class="quests-head">
+        <h2>📅 Daily Quests</h2>
+        <span class="muted small">New quests in ${timeToMidnight()}</span>
+      </div>
+      <div class="quest-list">${me.daily.quests.map(questRow).join('')}</div>
+      ${chestRow()}
+    </section>
+
+    <section class="grid modes">
+      <button class="mode-card tile" data-go="quiz" type="button" style="${grad(1)}">
+        <span class="tile-icon">🧠</span>
+        <span class="tile-name">Quiz</span>
+        <span class="tile-desc">Test your knowledge in ${CATEGORIES.length} categories.</span>
+      </button>
+      <button class="mode-card tile" data-go="focus" type="button" style="${grad(2)}">
+        <span class="tile-icon">🎯</span>
+        <span class="tile-name">Focus Zone</span>
+        <span class="tile-desc">Focus timer, breathing and brain games.</span>
+      </button>
+      <button class="mode-card tile" data-go="ranks" type="button" style="${grad(3)}">
+        <span class="tile-icon">🏆</span>
+        <span class="tile-name">Leaderboard</span>
+        <span class="tile-desc">Top points, focus time and streaks.</span>
+      </button>
+      <button class="mode-card tile" data-go="store" type="button" style="${grad(4)}">
+        <span class="tile-icon">🛍️</span>
+        <span class="tile-name">Store</span>
+        <span class="tile-desc">Power-ups, avatars and color themes.</span>
+      </button>
+    </section>
+
+    <section class="stats">
+      ${stat('⭐', me.points, 'Points to spend', 0)}
+      ${stat('🏁', s.quizzes, 'Quiz rounds', 1)}
+      ${stat('🎯', accuracy, 'Quiz accuracy', 2)}
+      ${stat('⏳', me.focus.minutes, 'Minutes focused', 3)}
+    </section>`;
+
+  app.querySelectorAll('[data-claim]').forEach(b => b.onclick = () => claimQuest(+b.dataset.claim));
+  const chest = $('#chestBtn');
+  if (chest) chest.onclick = openChest;
+}
+
+function stat(icon, value, label, color) {
+  return `
+    <div class="card stat" style="${grad(color)}">
+      <div class="stat-icon">${icon}</div>
+      <div class="value">${value}</div>
+      <div class="muted small">${label}</div>
+    </div>`;
+}
+
+function questRow(qs, i) {
+  const def = questDef(qs.id);
+  const shown = Math.min(qs.progress, def.target);
+  const done = qs.progress >= def.target;
+  let action;
+  if (qs.claimed) action = '<span class="claimed">✓ Claimed</span>';
+  else if (done) action = `<button class="btn primary small" data-claim="${i}" type="button">Claim ⭐ ${def.reward}</button>`;
+  else action = `<span class="reward">⭐ ${def.reward}</span>`;
+  return `
+    <div class="quest ${qs.claimed ? 'is-claimed' : done ? 'is-done' : ''}">
+      <div class="quest-icon" style="${grad(i + 3)}">${def.icon}</div>
+      <div class="quest-body">
+        <div class="quest-text">${esc(def.text)}</div>
+        <div class="bar"><div style="width:${(shown / def.target) * 100}%"></div></div>
+        <div class="muted small">${shown} / ${def.target}${def.unit ? ' ' + def.unit : ''}</div>
+      </div>
+      <div class="quest-action">${action}</div>
+    </div>`;
+}
+
+function chestRow() {
+  const quests = me.daily.quests;
+  const claimed = quests.filter(q => q.claimed).length;
+  if (me.daily.chestClaimed) {
+    return '<div class="chest opened"><span class="chest-icon">🎉</span><div><b>All done for today!</b><div class="small muted">Come back tomorrow for new quests.</div></div></div>';
+  }
+  const ready = claimed === quests.length;
+  return `
+    <div class="chest ${ready ? 'ready' : ''}">
+      <span class="chest-icon">🎁</span>
+      <div>
+        <b>Daily chest · ⭐ ${DAILY_CHEST}</b>
+        <div class="small muted">${ready ? 'All quests claimed. Open it!' : `Claim all ${quests.length} quests to unlock it (${claimed}/${quests.length})`}</div>
+      </div>
+      ${ready ? '<button class="btn primary small" id="chestBtn" type="button">Open</button>' : ''}
+    </div>`;
+}
+
+/* ---------- Quiz menu ---------- */
+function renderQuizMenu() {
+  const best = me.stats.best;
+  app.innerHTML = `
+    <section class="banner" style="${grad(1)}">
+      <div>
+        <h1>🧠 Quiz</h1>
+        <p>Pick a category to start a ${ROUND_SIZE}-question round.</p>
+      </div>
+    </section>
+
+    <section class="grid tiles">
+      ${CATEGORIES.map((c, i) => `
+        <button class="tile" data-cat="${c.id}" type="button" style="${grad(i)}">
+          <span class="tile-icon">${c.icon}</span>
+          <span class="tile-name">${esc(c.name)}</span>
+          <span class="tile-sub">${best[c.id] === undefined ? 'Not played yet' : `Best: ${best[c.id]}/${roundLength(c)} correct`}</span>
+        </button>`).join('')}
+    </section>
+
+    <section class="card rules">
+      <h3>How points work</h3>
+      <ul>
+        <li><b>+${POINTS_CORRECT}</b> for every correct answer</li>
+        <li><b>Up to +${MAX_SPEED_BONUS}</b> speed bonus for answering fast</li>
+        <li><b>+${STREAK_BONUS}</b> streak bonus from your 3rd correct answer in a row</li>
+        <li><b>+${PERFECT_BONUS}</b> for a perfect round</li>
+      </ul>
+      <p class="muted small">Tip: buy power-ups in the Store, then use them during a round.</p>
+    </section>`;
+
+  app.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => startQuiz(b.dataset.cat));
+}
+
+/* ---------- Settings ---------- */
+const SHORTCUTS = [
+  ['Q', 'Quick Play'],
+  ['M', 'Sound on/off'],
+  ['Esc', 'Go back'],
+  ['Enter', 'Continue or play again'],
+  ['1–4', 'Answer in quizzes and Color Clash'],
+  ['?', 'Show these shortcuts'],
+];
+const setMsg = (el, text, ok) => { el.textContent = text; el.className = 'form-msg ' + (ok ? 'ok' : 'err'); };
+
+function timeAgo(ts) {
+  const days = Math.floor((Date.now() - ts) / 86400000);
+  return days <= 0 ? 'today' : days === 1 ? 'yesterday' : `${days} days ago`;
+}
+
+function renderSettings() {
+  const notifySupported = 'Notification' in window;
+  const vol = Math.round(volume * 100);
+  app.innerHTML = `
+    <section class="banner" style="${grad(5)}">
+      <div>
+        <h1>⚙️ Settings</h1>
+        <p>Your account, sound, backups and keyboard shortcuts.</p>
+      </div>
+    </section>
+
+    <div class="settings-grid">
+      <section class="card setting">
+        <h2>👤 Username</h2>
+        <form id="nameForm" novalidate>
+          <label>Change your username
+            <input name="newName" value="${esc(me.username)}" maxlength="16" autocomplete="username">
+          </label>
+          <button class="btn primary" type="submit">Save name</button>
+        </form>
+        <p class="form-msg" id="nameMsg"></p>
+      </section>
+
+      <section class="card setting">
+        <h2>🔑 Password</h2>
+        <form id="passForm" novalidate>
+          <input name="username" value="${esc(me.username)}" autocomplete="username" hidden>
+          <label>Current password <input name="currentPw" type="password" autocomplete="current-password"></label>
+          <label>New password <input name="newPw" type="password" autocomplete="new-password"></label>
+          <button class="btn primary" type="submit">Change password</button>
+        </form>
+        <p class="form-msg" id="passMsg"></p>
+      </section>
+
+      <section class="card setting">
+        <h2>🔊 Sound & alerts</h2>
+        <label class="switch-row">
+          <span>Sound effects</span>
+          <input type="checkbox" id="soundToggle" ${soundOn ? 'checked' : ''}><span class="switch"></span>
+        </label>
+        <div class="range-row">
+          <span>Volume</span>
+          <input type="range" id="volumeRange" min="0" max="100" step="5" value="${vol}" aria-label="Volume">
+          <b id="volumeVal">${vol}%</b>
+          <button class="btn ghost small" id="testSound" type="button">🔔 Test</button>
+        </div>
+        <label class="switch-row">
+          <span>Notify me when a Focus Timer session ends, even if I'm in another tab</span>
+          <input type="checkbox" id="notifyToggle" ${notifyOn ? 'checked' : ''} ${notifySupported ? '' : 'disabled'}><span class="switch"></span>
+        </label>
+        <p class="form-msg" id="notifyMsg">${notifySupported ? '' : "Your browser doesn't support notifications here."}</p>
+      </section>
+
+      <section class="card setting">
+        <h2>💾 Backup</h2>
+        <p class="muted small">Your progress is saved only in this browser. Download a backup now and then, or use it to move to another computer. Keep the file private: anyone who has it can load your account.</p>
+        <div class="btn-row">
+          <button class="btn primary" id="exportBtn" type="button">⬇️ Download my save</button>
+          <button class="btn ghost" id="importBtn" type="button">📂 Load a save file</button>
+          <input type="file" id="importFile" accept=".json,application/json" hidden>
+        </div>
+        <p class="muted small">${me.lastBackup ? `Last backup: ${timeAgo(me.lastBackup)}` : "You haven't downloaded a backup yet."}</p>
+        <div id="importPreview"></div>
+      </section>
+
+      <section class="card setting">
+        <h2>⌨️ Keyboard shortcuts</h2>
+        <div class="shortcut-list">
+          ${SHORTCUTS.map(([k, what]) => `<div><kbd>${k}</kbd><span>${what}</span></div>`).join('')}
+        </div>
+      </section>
+
+      <section class="card setting danger">
+        <h2>🗑️ Delete account</h2>
+        <p class="muted small">This removes your account and all its progress from this browser. It can't be undone, so download a backup first if you might want it back.</p>
+        <form id="deleteForm" novalidate>
+          <input name="username" value="${esc(me.username)}" autocomplete="username" hidden>
+          <label>Type your password to confirm <input name="password" type="password" autocomplete="current-password"></label>
+          <button class="btn danger-btn" id="deleteBtn" type="submit">Delete my account</button>
+        </form>
+        <p class="form-msg" id="deleteMsg"></p>
+      </section>
+    </div>`;
+
+  $('#nameForm').onsubmit = e => {
+    e.preventDefault();
+    try {
+      renameUser(e.target.newName.value);
+      setMsg($('#nameMsg'), `Saved! You're now ${me.username}.`, true);
+    } catch (err) { setMsg($('#nameMsg'), err.message, false); }
+  };
+  $('#passForm').onsubmit = async e => {
+    e.preventDefault();
+    try {
+      await changePassword(e.target.currentPw.value, e.target.newPw.value);
+      e.target.reset();
+      setMsg($('#passMsg'), 'Password changed!', true);
+    } catch (err) { setMsg($('#passMsg'), err.message, false); }
+  };
+  $('#soundToggle').onchange = e => setSound(e.target.checked);
+  $('#volumeRange').oninput = e => {
+    volume = e.target.value / 100;
+    localStorage.setItem(VOLUME_KEY, e.target.value);
+    $('#volumeVal').textContent = e.target.value + '%';
+  };
+  $('#volumeRange').onchange = () => popSound();
+  $('#testSound').onclick = () => {
+    if (!soundOn) return toast('Sound effects are off. Turn them on first.');
+    popSound();
+    setTimeout(chime, 200);
+  };
+  $('#notifyToggle').onchange = async e => {
+    const box = e.target;
+    const msg = $('#notifyMsg');
+    if (!box.checked) {
+      notifyOn = false;
+      localStorage.setItem(NOTIFY_KEY, 'off');
+      return setMsg(msg, 'Notifications are off.', true);
+    }
+    let permission = Notification.permission;
+    if (permission === 'default') permission = await Notification.requestPermission();
+    if (permission === 'granted') {
+      notifyOn = true;
+      localStorage.setItem(NOTIFY_KEY, 'on');
+      setMsg(msg, "Done! You'll get a notification when a focus session ends.", true);
+    } else {
+      box.checked = false;
+      notifyOn = false;
+      localStorage.setItem(NOTIFY_KEY, 'off');
+      setMsg(msg, "Notifications are blocked for this page. Allow them in your browser's site settings, then try again.", false);
+    }
+  };
+  $('#exportBtn').onclick = downloadSave;
+  $('#importBtn').onclick = () => $('#importFile').click();
+  $('#importFile').onchange = e => {
+    if (e.target.files[0]) showImportPreview(e.target.files[0], $('#importPreview'));
+    e.target.value = '';
+  };
+  $('#deleteForm').onsubmit = async e => {
+    e.preventDefault();
+    const btn = $('#deleteBtn');
+    if (me.passHash !== await hashPassword(e.target.password.value, me.salt)) {
+      return setMsg($('#deleteMsg'), 'Wrong password.', false);
+    }
+    if (!btn.dataset.armed) { // ask twice before deleting
+      btn.dataset.armed = 'yes';
+      btn.textContent = 'Click again to delete forever';
+      setMsg($('#deleteMsg'), '', true);
+      setTimeout(() => {
+        if (btn.isConnected) { delete btn.dataset.armed; btn.textContent = 'Delete my account'; }
+      }, 4000);
+      return;
+    }
+    deleteAccount();
+  };
+}
+
+function renameUser(newName) {
+  newName = newName.trim();
+  if (!/^[A-Za-z0-9_]{3,16}$/.test(newName)) throw new Error('Username must be 3–16 letters, numbers or _.');
+  const oldKey = me.username.toLowerCase();
+  const newKey = newName.toLowerCase();
+  if (newKey !== oldKey && findUser(newName)) throw new Error('That username is already taken.');
+  const users = loadUsers();
+  delete users[oldKey];
+  me.username = newName;
+  users[newKey] = me;
+  localStorage.setItem(USERS_KEY, JSON.stringify(users));
+  localStorage.setItem(SESSION_KEY, newKey);
+  updateTopbar();
+}
+
+async function changePassword(current, next) {
+  if (me.passHash !== await hashPassword(current, me.salt)) throw new Error('Your current password is wrong.');
+  if (next.length < 4) throw new Error('New password must be at least 4 characters.');
+  me.salt = randomSalt();
+  me.passHash = await hashPassword(next, me.salt);
+  saveMe();
+}
+
+function deleteAccount() {
+  const users = loadUsers();
+  delete users[me.username.toLowerCase()];
+  localStorage.setItem(USERS_KEY, JSON.stringify(users));
+  logOut();
+  toast('Your account was deleted.');
+}
+
+/* ---------- Backup: download & load save files ---------- */
+function downloadSave() {
+  me.lastBackup = Date.now();
+  saveMe();
+  const data = { app: 'DailyFocus', version: 1, exportedAt: new Date().toISOString(), account: me };
+  const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `dailyfocus-${me.username}-${dayKey()}.json`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  toast('💾 Save downloaded!');
+  if (screen === 'settings') renderSettings();
+}
+
+function readSaveFile(file) {
+  return new Promise((resolve, reject) => {
+    if (file.size > 5000000) return reject(new Error('That file is too big to be a DailyFocus save.'));
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Could not read that file.'));
+    reader.onload = () => {
+      try {
+        const data = JSON.parse(reader.result);
+        const acc = data && data.app === 'DailyFocus' ? data.account : null;
+        if (!acc || typeof acc.username !== 'string' || !/^[A-Za-z0-9_]{3,16}$/.test(acc.username)
+          || typeof acc.passHash !== 'string' || typeof acc.salt !== 'string') throw new Error('bad file');
+        resolve(cleanImported(acc));
+      } catch {
+        reject(new Error("That file isn't a DailyFocus save."));
+      }
+    };
+    reader.readAsText(file);
+  });
+}
+
+// Rebuilds an imported account from known fields only, so an edited file can't sneak anything in.
+function cleanImported(a) {
+  const num = v => (Number.isFinite(Number(v)) ? Number(v) : 0);
+  const obj = v => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
+  const safeKey = k => /^[\w-]{1,40}$/.test(k);
+  const numMap = v => Object.fromEntries(Object.entries(obj(v)).filter(([k]) => safeKey(k)).map(([k, x]) => [k, num(x)]));
+  const isDay = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
+
+  const u = blankUser(a.username);
+  u.salt = a.salt;
+  u.passHash = a.passHash;
+  u.points = num(a.points);
+  u.totalEarned = num(a.totalEarned);
+  const st = obj(a.stats);
+  u.stats = {
+    quizzes: num(st.quizzes), correct: num(st.correct), answered: num(st.answered), perfects: num(st.perfects),
+    best: numMap(st.best),
+    cats: Object.fromEntries(Object.entries(obj(st.cats)).filter(([k]) => safeKey(k))
+      .map(([k, c]) => [k, { correct: num(obj(c).correct), answered: num(obj(c).answered) }])),
+  };
+  const fo = obj(a.focus);
+  u.focus = {
+    minutes: num(fo.minutes), sessions: num(fo.sessions), breaths: num(fo.breaths), clean: num(fo.clean),
+    lastLength: num(fo.lastLength) || 25, best: numMap(fo.best), played: numMap(fo.played),
+    ambient: AMBIENTS.some(s => s.id === fo.ambient) ? fo.ambient : 'none',
+  };
+  u.inventory = { ...u.inventory, ...numMap(a.inventory) };
+  const owned = Array.isArray(a.owned) ? a.owned.filter(id => typeof id === 'string' && itemById(id)) : [];
+  u.owned = [...new Set([...u.owned, ...owned])];
+  for (const slot of Object.keys(DEFAULTS)) {
+    if (u.owned.includes(a[slot]) && itemById(a[slot]).type === slot) u[slot] = a[slot];
+  }
+  u.achievements = Object.fromEntries(Object.entries(obj(a.achievements))
+    .filter(([k]) => ACHIEVEMENTS.some(x => x.id === k)).map(([k, v]) => [k, num(v)]));
+  u.purchases = num(a.purchases);
+  const d = obj(a.daily);
+  if (isDay(d.date) && Array.isArray(d.quests) && d.quests.length && d.quests.every(q => questDef(obj(q).id))) {
+    u.daily = {
+      date: d.date,
+      chestClaimed: d.chestClaimed === true,
+      quests: d.quests.map(q => ({
+        id: q.id, progress: num(q.progress), claimed: q.claimed === true,
+        seen: Array.isArray(q.seen) ? q.seen.filter(s => typeof s === 'string' && safeKey(s)) : [],
+      })),
+    };
+  }
+  u.dayStreak = num(a.dayStreak);
+  u.bestStreak = num(a.bestStreak);
+  u.lastAllDoneDay = isDay(a.lastAllDoneDay) ? a.lastAllDoneDay : null;
+  u.lastBackup = num(a.lastBackup) || null;
+  u.history = Object.fromEntries(Object.entries(obj(a.history)).filter(([k]) => isDay(k)).map(([k, v]) => [k, numMap(v)]));
+  return u;
+}
+
+// Shows what's in a save file and asks before loading it
+async function showImportPreview(file, box) {
+  box.innerHTML = '';
+  let acc;
+  try {
+    acc = await readSaveFile(file);
+  } catch (err) {
+    box.innerHTML = `<p class="form-msg err">${esc(err.message)}</p>`;
+    return;
+  }
+  const existing = findUser(acc.username);
+  box.innerHTML = `
+    <div class="import-card">
+      <span class="lb-avatar">${itemById(acc.avatar).icon}</span>
+      <div class="import-info">
+        <b>${esc(acc.username)}</b> · Level ${levelOf(acc.totalEarned)} · ⭐ ${acc.points}
+        <div class="small muted">${existing
+          ? `This replaces the "${esc(existing.username)}" account on this browser (Level ${levelOf(existing.totalEarned)}, ⭐ ${existing.points}).`
+          : 'This account will be added to this browser.'}</div>
+      </div>
+      <div class="btn-row">
+        <button class="btn primary small" data-import="go" type="button">Load this save</button>
+        <button class="btn ghost small" data-import="cancel" type="button">Cancel</button>
+      </div>
+    </div>`;
+  box.querySelector('[data-import="cancel"]').onclick = () => { box.innerHTML = ''; };
+  box.querySelector('[data-import="go"]').onclick = () => {
+    stopEverything();
+    const users = loadUsers();
+    users[acc.username.toLowerCase()] = acc;
+    localStorage.setItem(USERS_KEY, JSON.stringify(users));
+    me = acc;
+    startSession();
+    toast(`Save loaded! Welcome, ${me.username}.`);
+  };
+}
+
+/* ---------- Progress page ---------- */
+const STAT_CHARTS = {
+  focus:  { label: '⏳ Focus minutes', field: 'focus',  show: v => `${v} min`,          empty: 'No focus time yet this week. Try the Focus Timer!' },
+  points: { label: '⭐ Points earned', field: 'points', show: v => `${v} points`,       empty: 'No points yet this week. Play a game to earn some!' },
+  games:  { label: '🎮 Games played',  field: 'games',  show: v => plural(v, 'game'), empty: 'No games yet this week. Try Quick Play!' },
+};
+const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+function pastDays(n) { // oldest first, today last
+  return Array.from({ length: n }, (_, i) => {
+    const d = new Date();
+    d.setDate(d.getDate() - (n - 1 - i));
+    return d;
+  });
+}
+
+function renderStats() {
+  const val = (d, field) => Math.max(0, Number((me.history[dayKey(d)] || {})[field]) || 0);
+  const isActive = d => val(d, 'points') > 0 || val(d, 'games') > 0 || val(d, 'focus') > 0;
+  const longDate = d => d.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
+  const week = pastDays(7);
+  const weekSum = field => week.reduce((total, d) => total + val(d, field), 0);
+  const bestStreak = Math.max(me.bestStreak || 0, currentStreak());
+
+  // Last 7 days bar chart (one color, values on hover)
+  const chart = STAT_CHARTS[statsView];
+  const values = week.map(d => val(d, chart.field));
+  const max = Math.max(...values);
+  const bars = week.map((d, i) => {
+    const v = values[i];
+    const tip = `${longDate(d)}: ${chart.show(v)}`;
+    return `
+      <div class="bar-col" tabindex="0" data-tip="${tip}" aria-label="${tip}">
+        ${v ? `<div class="bar-fill" style="height:${Math.max(3, (v / max) * 100)}%"></div>` : ''}
+      </div>`;
+  }).join('');
+  const labels = week.map((d, i) => `<span class="${i === 6 ? 'today' : ''}">${i === 6 ? 'Today' : WEEKDAYS[d.getDay()]}</span>`).join('');
+  const summary = max
+    ? `This week: <b>${chart.show(values.reduce((a, b) => a + b, 0))}</b> · Best day: <b>${week[values.indexOf(max)].toLocaleDateString('en-US', { weekday: 'long' })}</b> (${chart.show(max)})`
+    : chart.empty;
+
+  // Last 4 weeks calendar (Monday first)
+  const month = pastDays(28);
+  const level = d => (val(d, 'chest') ? 3 : val(d, 'games') >= 3 || val(d, 'focus') >= 15 ? 2 : isActive(d) ? 1 : 0);
+  const describe = d => {
+    const parts = [];
+    if (val(d, 'focus')) parts.push(`${val(d, 'focus')} min focus`);
+    if (val(d, 'games')) parts.push(plural(val(d, 'games'), 'game'));
+    if (val(d, 'points')) parts.push(`⭐ ${val(d, 'points')}`);
+    if (val(d, 'chest')) parts.push('all quests done');
+    return parts.length ? parts.join(', ') : 'no activity';
+  };
+  const pad = (month[0].getDay() + 6) % 7;
+  const cells = '<span class="cal-cell empty"></span>'.repeat(pad) + month.map((d, i) =>
+    `<span class="cal-cell l${level(d)} ${i === month.length - 1 ? 'today' : ''}" tabindex="0" data-tip="${longDate(d)}: ${describe(d)}"></span>`).join('');
+
+  // Quiz accuracy by category
+  const accRows = CATEGORIES.map(c => {
+    const st = me.stats.cats[c.id];
+    const answered = st ? Number(st.answered) || 0 : 0;
+    const correct = st ? Number(st.correct) || 0 : 0;
+    const pct = answered ? Math.round((correct / answered) * 100) : 0;
+    return `
+      <div class="acc-row">
+        <span>${c.icon} ${esc(c.name)}</span>
+        <div class="acc-bar"><div style="width:${pct}%"></div></div>
+        <span class="acc-val">${answered ? `${pct}% · ${correct}/${answered}` : '<span class="muted">Not played</span>'}</span>
+      </div>`;
+  }).join('');
+
+  const f = me.focus;
+  const s = me.stats;
+  const bests = [
+    ['⏳', 'Total focus time', `${f.minutes} min in ${plural(f.sessions, 'session')}`],
+    ['🌬️', 'Breathing exercises', plural(f.breaths, 'time')],
+    ['🧩', 'Memory Match', f.best.memory ? `${f.best.memory} moves` : '—'],
+    ['🎨', 'Color Clash', f.best.stroop !== undefined ? `${f.best.stroop} points` : '—'],
+    ['🔢', 'Number Hunt', f.best.schulte ? `${f.best.schulte}s` : '—'],
+    ['🔷', 'Sequence Memory', f.best.sequence ? `Level ${f.best.sequence}` : '—'],
+    ['⚡', 'Reaction Time', f.best.reaction ? `${f.best.reaction} ms average` : '—'],
+    ['👀', 'Odd One Out', f.best.odd !== undefined ? `${f.best.odd} found` : '—'],
+    ['🏁', 'Quiz rounds', `${s.quizzes} (${s.answered ? Math.round((s.correct / s.answered) * 100) : 0}% right)`],
+    ['🔥', 'Best day streak', plural(bestStreak, 'day')],
+  ];
+
+  app.innerHTML = `
+    <section class="banner" style="${grad(5)}">
+      <div>
+        <h1>📈 Your Progress</h1>
+        <p>How you've been doing over the last few weeks.</p>
+      </div>
+      <div class="balance">Level ${levelOf(me.totalEarned)}</div>
+    </section>
+
+    <section class="stats">
+      ${stat('⏳', weekSum('focus'), 'Focus minutes this week', 2)}
+      ${stat('⭐', weekSum('points'), 'Points this week', 0)}
+      ${stat('📅', `${week.filter(isActive).length}/7`, 'Active days this week', 1)}
+      ${stat('🔥', bestStreak, 'Best day streak', 3)}
+    </section>
+
+    <section class="card chart-card">
+      <h2>Last 7 days</h2>
+      <div class="board-tabs chart-tabs">
+        ${Object.entries(STAT_CHARTS).map(([id, c]) => `<button class="board-tab ${id === statsView ? 'active' : ''}" data-chart="${id}" type="button">${c.label}</button>`).join('')}
+      </div>
+      <p class="muted small">${summary}</p>
+      <div class="bar-area">${bars}</div>
+      <div class="bar-labels">${labels}</div>
+    </section>
+
+    <section class="card ach-card">
+      <div class="quests-head">
+        <h2>🏅 Achievements</h2>
+        <span class="muted small">${achCount(me)} of ${ACHIEVEMENTS.length} unlocked</span>
+      </div>
+      <div class="ach-grid">
+        ${ACHIEVEMENTS.map((a, i) => {
+          const at = me.achievements[a.id];
+          const when = at ? new Date(at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
+          return `
+            <div class="ach ${at ? 'got' : ''}" style="${grad(i)}" title="${at ? `Unlocked ${when}` : 'Not unlocked yet'}">
+              <span class="ach-icon">${a.icon}</span>
+              <b>${a.name}</b>
+              <span class="ach-desc">${a.desc}</span>
+              <span class="ach-reward">${at ? '✓ Unlocked' : `⭐ ${a.reward}`}</span>
+            </div>`;
+        }).join('')}
+      </div>
+    </section>
+
+    <div class="stats-grid">
+      <section class="card">
+        <h2>Last 4 weeks</h2>
+        <div class="cal">
+          ${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(w => `<span class="cal-head">${w}</span>`).join('')}
+          ${cells}
+        </div>
+        <div class="cal-legend">
+          <span><i class="cal-cell l0"></i>No activity</span>
+          <span><i class="cal-cell l1"></i>Played</span>
+          <span><i class="cal-cell l2"></i>3+ games or 15+ min focus</span>
+          <span><i class="cal-cell l3"></i>All daily quests done</span>
+        </div>
+      </section>
+      <section class="card">
+        <h2>Personal bests</h2>
+        <div class="best-list">${bests.map(([icon, what, v]) => `<div><span>${icon} ${what}</span><b>${v}</b></div>`).join('')}</div>
+      </section>
+    </div>
+
+    <section class="card acc-card">
+      <h2>Quiz accuracy by category</h2>
+      ${accRows}
+    </section>`;
+
+  app.querySelectorAll('[data-chart]').forEach(b => b.onclick = () => {
+    statsView = b.dataset.chart;
+    renderStats();
+  });
+}
+
+/* ---------- Leaderboard ---------- */
+// Ranks every account saved in this browser.
+const BOARDS = [
+  { id: 'points', label: '⭐ Points earned', value: u => u.totalEarned,   show: v => `⭐ ${v}` },
+  { id: 'focus',  label: '⏳ Focus time',    value: u => u.focus.minutes, show: v => `${v} min` },
+  { id: 'streak', label: '🔥 Day streak',    value: u => streakOf(u),     show: v => plural(v, 'day') },
+];
+const MEDALS = ['🥇', '🥈', '🥉'];
+
+function allPlayers() {
+  return Object.values(loadUsers()).map(normalize);
+}
+
+function pointsRank() {
+  const all = allPlayers();
+  return { place: all.filter(u => u.totalEarned > me.totalEarned).length + 1, total: all.length };
+}
+
+function renderLeaderboard() {
+  const board = BOARDS.find(b => b.id === boardId) || BOARDS[0];
+  const myKey = me.username.toLowerCase();
+  const players = allPlayers()
+    .map(u => ({ u, value: board.value(u), isMe: u.username.toLowerCase() === myKey }))
+    .sort((a, b) => b.value - a.value || a.u.username.localeCompare(b.u.username));
+  const myPlace = players.findIndex(p => p.isMe) + 1;
+
+  // Podium shows 2nd, 1st, 3rd from left to right
+  const podium = [1, 0, 2].filter(i => players[i]).map(i => {
+    const p = players[i];
+    return `
+      <div class="podium-spot place-${i + 1} ${p.isMe ? 'is-me' : ''}">
+        <div class="podium-avatar">${itemById(p.u.avatar).icon}</div>
+        <div class="podium-name">${esc(p.u.username)}</div>
+        ${titleOf(p.u) ? `<div class="podium-title">${esc(titleOf(p.u))}</div>` : ''}
+        <div class="podium-value">${board.show(p.value)}</div>
+        <div class="podium-block">${MEDALS[i]}</div>
+      </div>`;
+  }).join('');
+
+  app.innerHTML = `
+    <section class="banner" style="${grad(3)}">
+      <div>
+        <h1>🏆 Leaderboard</h1>
+        <p>See how you rank against everyone who plays on this device.</p>
+      </div>
+      <div class="balance">#${myPlace} of ${players.length}</div>
+    </section>
+
+    <div class="board-tabs">
+      ${BOARDS.map(b => `<button class="board-tab ${b === board ? 'active' : ''}" data-board="${b.id}" type="button">${b.label}</button>`).join('')}
+    </div>
+
+    <section class="podium">${podium}</section>
+
+    <section class="card lb-list">
+      ${players.map((p, i) => `
+        <div class="lb-row ${p.isMe ? 'is-me' : ''}">
+          <span class="lb-rank">${i < 3 ? MEDALS[i] : '#' + (i + 1)}</span>
+          <span class="lb-avatar av ${frameClass(p.u)}">${itemById(p.u.avatar).icon}</span>
+          <span class="lb-name">
+            <span><b>${esc(p.u.username)}</b>${p.isMe ? '<span class="you">You</span>' : ''}${titleOf(p.u) ? `<span class="title-pill small-pill">${esc(titleOf(p.u))}</span>` : ''}</span>
+            <span class="muted small">Level ${levelOf(p.u.totalEarned)} · 🏅 ${achCount(p.u)} badges</span>
+          </span>
+          <span class="lb-value">${board.show(p.value)}</span>
+        </div>`).join('')}
+    </section>
+
+    ${players.length < 2 ? `
+      <section class="card tip">
+        <span class="tip-icon">👋</span>
+        <div>
+          <b>You're the only player here so far.</b>
+          <p class="muted">Accounts are saved on this device, so friends and family can sign up on this same browser to compete with you.</p>
+        </div>
+      </section>` : ''}`;
+
+  app.querySelectorAll('[data-board]').forEach(b => b.onclick = () => {
+    boardId = b.dataset.board;
+    renderLeaderboard();
+  });
+}
+
+/* ---------- Store ---------- */
+function renderStore() {
+  const section = (type, title, blurb) => `
+    <h2 class="section-title">${title}</h2>
+    <p class="muted section-blurb">${blurb}</p>
+    <div class="grid store-grid">${CATALOG.filter(i => i.type === type).map(storeCard).join('')}</div>`;
+
+  app.innerHTML = `
+    <section class="banner" style="${grad(0)}">
+      <div>
+        <h1>🛍️ Store</h1>
+        <p>Spend the points you earn from quizzes, focus games and quests.</p>
+      </div>
+      <div class="balance">⭐ ${me.points}</div>
+    </section>
+    ${section('powerup', 'Power-ups', 'Use these during a quiz. Each one works once.')}
+    ${section('avatar', 'Avatars', 'Shown next to your name. Yours forever once bought.')}
+    ${section('frame', 'Avatar frames', 'A glowing ring around your avatar, on Home and on the leaderboard.')}
+    ${section('title', 'Titles', 'Shown next to your name on Home and on the leaderboard.')}
+    ${section('theme', 'Themes', 'Change the colors of the whole site.')}
+    ${section('effect', 'Win effects', 'Play on perfect rounds, new personal bests, level-ups, achievements and daily chests.')}`;
+
+  app.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => buy(b.dataset.buy));
+  app.querySelectorAll('[data-equip]').forEach(b => b.onclick = () => equip(b.dataset.equip));
+  app.querySelectorAll('[data-preview]').forEach(b => b.onclick = () => celebrate(b.dataset.preview));
+}
+
+function storeCard(item) {
+  const owned = item.type !== 'powerup' && me.owned.includes(item.id);
+  const equipped = item.type !== 'powerup' && me[item.type] === item.id;
+  let preview;
+  if (item.type === 'theme') {
+    preview = `<div class="swatch" data-theme="${item.key}"><span></span><span></span><span></span></div>`;
+  } else if (item.type === 'frame') {
+    preview = `<div class="item-icon av frame-${item.id.slice(3)}">${itemById(me.avatar).icon}</div>`;
+  } else if (item.type === 'title') {
+    preview = `<div class="item-icon title-preview">${item.id === 'ti-none' ? '—' : `<span class="title-pill">${esc(item.name)}</span>`}</div>`;
+  } else {
+    preview = `<div class="item-icon">${item.icon}</div>`;
+  }
+  const previewBtn = item.type === 'effect' && item.id !== 'fx-none'
+    ? `<button class="link-btn small" data-preview="${item.id}" type="button">▶ Preview</button>` : '';
+
+  let action;
+  if (equipped) {
+    action = '<button class="btn small" type="button" disabled>Equipped ✓</button>';
+  } else if (owned) {
+    action = `<button class="btn ghost small" data-equip="${item.id}" type="button">Equip</button>`;
+  } else {
+    const short = item.price - me.points;
+    action = `<button class="btn primary small" data-buy="${item.id}" type="button" ${short > 0 ? 'disabled' : ''}>Buy · ⭐ ${item.price}</button>`
+      + (short > 0 ? `<span class="need">Need ${short} more</span>` : '');
+  }
+
+  return `
+    <div class="card item ${equipped ? 'equipped' : ''}">
+      ${preview}
+      <h3>${esc(item.name)}</h3>
+      ${item.desc ? `<p class="muted small">${esc(item.desc)}</p>` : ''}
+      ${previewBtn}
+      ${item.type === 'powerup' ? `<span class="badge">You have ${me.inventory[item.id] || 0}</span>` : ''}
+      <div class="item-action">${action}</div>
+    </div>`;
+}
+
+function buy(id) {
+  const item = itemById(id);
+  if (me.points < item.price) return toast('Not enough points yet. Play a quiz or a focus game!');
+  if (item.type !== 'powerup' && me.owned.includes(id)) return;
+  me.points -= item.price;
+  me.purchases = (me.purchases || 0) + 1;
+  if (item.type === 'powerup') me.inventory[id] = (me.inventory[id] || 0) + 1;
+  else me.owned.push(id);
+  saveMe();
+  toast(`Bought ${item.name}!`);
+  if (item.type === 'powerup') renderStore();
+  else equip(id); // wear new avatars/themes right away
+}
+
+function equip(id) {
+  const item = itemById(id);
+  me[item.type] = id; // avatar, theme, frame, title or effect
+  saveMe();
+  applyTheme();
+  renderStore();
+}
+
+/* ---------- Quiz round ---------- */
+function startQuiz(catId) {
+  stopEverything();
+  const cat = CATEGORIES.find(c => c.id === catId);
+  const picked = shuffle([...cat.questions]).slice(0, ROUND_SIZE);
+  quiz = {
+    cat, idx: 0, correct: 0, streak: 0, earned: 0,
+    questions: picked.map(q => ({ ...q, options: shuffle([q.answer, ...q.wrong]) })),
+  };
+  lock(true);
+  screen = 'quiz-round';
+  updateTopbar('quiz');
+  renderQuestion();
+  window.scrollTo(0, 0);
+}
+
+function renderQuestion() {
+  stopTimer();
+  Object.assign(quiz, { answered: false, used: {}, double: false });
+  const q = quiz.questions[quiz.idx];
+
+  app.innerHTML = `
+    <section class="card quiz" id="quizCard">
+      <div class="quiz-head">
+        <span class="tag">${quiz.cat.icon} ${esc(quiz.cat.name)}</span>
+        <span>Question ${quiz.idx + 1} of ${quiz.questions.length}</span>
+        <span class="spacer"></span>
+        <span title="Correct answers in a row">🔥 <span id="streak">${quiz.streak}</span></span>
+        <span title="Points this round">⭐ <span id="roundPts">${quiz.earned}</span></span>
+        <button class="btn ghost small" id="quitBtn" type="button">Quit</button>
+      </div>
+      <div class="timer"><div class="timer-bar" id="timerBar"></div></div>
+      <div class="timer-text"><span id="timeLeft">${QUESTION_TIME}</span>s left</div>
+      <h2 class="question">${esc(q.q)} <span class="double-badge">💎 ×2</span></h2>
+      <div class="options">
+        ${q.options.map((o, i) => `
+          <button class="option" data-i="${i}" type="button"><span class="key">${i + 1}</span>${esc(o)}</button>`).join('')}
+      </div>
+      <div class="powerups" id="powerups">${powerupButtons()}</div>
+      <div class="feedback" id="feedback"></div>
+    </section>`;
+
+  app.querySelectorAll('.option').forEach(b => b.onclick = () => answer(+b.dataset.i));
+  $('#powerups').onclick = e => {
+    const b = e.target.closest('[data-power]');
+    if (b) usePower(b.dataset.power);
+  };
+  armTwoStep($('#quitBtn'), 'Quit', () => {
+    toast('Round abandoned. No points this time.');
+    go('quiz');
+  });
+  startTimer();
+}
+
+function powerupButtons() {
+  return POWERUPS.map(p => {
+    const have = me.inventory[p.id] || 0;
+    const off = have === 0 || quiz.used[p.id] || quiz.answered;
+    return `<button class="powerup" data-power="${p.id}" type="button" title="${esc(p.desc)}" ${off ? 'disabled' : ''}>
+      ${p.icon} ${esc(p.name)} <span class="count">×${have}</span></button>`;
+  }).join('');
+}
+
+function usePower(id) {
+  if (!quiz || quiz.answered || quiz.used[id] || !me.inventory[id]) return;
+  const q = quiz.questions[quiz.idx];
+
+  if (id === 'fifty') {
+    const wrongIdx = q.options.map((o, i) => (o === q.answer ? -1 : i)).filter(i => i >= 0);
+    shuffle(wrongIdx).slice(0, Math.min(2, wrongIdx.length - 1)).forEach(i => {
+      const b = app.querySelector(`.option[data-i="${i}"]`);
+      b.disabled = true;
+      b.classList.add('removed');
+    });
+  } else if (id === 'time') {
+    quiz.deadline += 10000;
+  } else if (id === 'double') {
+    quiz.double = true;
+    $('#quizCard').classList.add('doubled');
+  }
+
+  quiz.used[id] = true;
+  me.inventory[id]--;
+  track('powerup');
+  $('#powerups').innerHTML = powerupButtons();
+}
+
+function startTimer() {
+  quiz.deadline = Date.now() + QUESTION_TIME * 1000;
+  tick();
+  timerId = setInterval(tick, 100);
+}
+
+function stopTimer() {
+  clearInterval(timerId);
+  timerId = null;
+}
+
+const secondsLeft = () => Math.max(0, quiz.deadline - Date.now()) / 1000;
+
+function tick() {
+  const left = secondsLeft();
+  $('#timeLeft').textContent = Math.ceil(left);
+  const bar = $('#timerBar');
+  bar.style.width = Math.min(100, (left / QUESTION_TIME) * 100) + '%';
+  bar.classList.toggle('low', left <= 5);
+  if (left <= 0) answer(null); // time's up
+}
+
+function answer(choice) {
+  if (!quiz || quiz.answered) return;
+  quiz.answered = true;
+  stopTimer();
+  const q = quiz.questions[quiz.idx];
+  const right = choice !== null && q.options[choice] === q.answer;
+  let msg, detail;
+  logDay('answered');
+  if (right) logDay('correct');
+
+  if (right) {
+    quiz.correct++;
+    quiz.streak++;
+    let pts = POINTS_CORRECT;
+    const parts = [`+${POINTS_CORRECT} correct`];
+    const speed = Math.min(MAX_SPEED_BONUS, Math.ceil(secondsLeft() / 3));
+    if (speed > 0) { pts += speed; parts.push(`+${speed} speed`); }
+    if (quiz.streak >= 3) { pts += STREAK_BONUS; parts.push(`+${STREAK_BONUS} streak`); }
+    if (quiz.double) { pts *= 2; parts.push('×2 double points'); }
+    quiz.earned += pts;
+    msg = `✅ Correct! +${pts} points`;
+    detail = parts.join(' · ');
+    track('correct');
+    track('streak', quiz.streak);
+  } else {
+    quiz.streak = 0;
+    saveMe();
+    msg = choice === null ? "⏰ Time's up!" : '❌ Not quite.';
+    detail = `The answer was <b>${esc(q.answer)}</b>.`;
+  }
+
+  app.querySelectorAll('.option').forEach((b, i) => {
+    b.disabled = true;
+    if (q.options[i] === q.answer) b.classList.add('correct');
+    else if (i === choice) b.classList.add('wrong');
+  });
+  $('#powerups').innerHTML = powerupButtons();
+  $('#streak').textContent = quiz.streak;
+  $('#roundPts').textContent = quiz.earned;
+
+  const last = quiz.idx === quiz.questions.length - 1;
+  const fb = $('#feedback');
+  fb.className = 'feedback ' + (right ? 'good' : 'bad');
+  fb.innerHTML = `
+    <div>
+      <strong>${msg}</strong><div class="small">${detail}</div>
+      ${q.fact ? `<div class="fact">💡 ${esc(q.fact)}</div>` : ''}
+    </div>
+    <button class="btn primary" id="nextBtn" type="button">${last ? 'See results' : 'Next question'} →</button>`;
+  const next = $('#nextBtn');
+  next.onclick = nextQuestion;
+  next.focus();
+}
+
+function nextQuestion() {
+  quiz.idx++;
+  if (quiz.idx >= quiz.questions.length) finishQuiz();
+  else renderQuestion();
+}
+
+function finishQuiz() {
+  const total = quiz.questions.length;
+  const bonus = quiz.correct === total ? PERFECT_BONUS : 0;
+  const s = me.stats;
+  s.quizzes++;
+  s.correct += quiz.correct;
+  s.answered += total;
+  s.best[quiz.cat.id] = Math.max(s.best[quiz.cat.id] || 0, quiz.correct);
+  const catStats = s.cats[quiz.cat.id] || (s.cats[quiz.cat.id] = { correct: 0, answered: 0 });
+  catStats.correct += quiz.correct;
+  catStats.answered += total;
+  if (bonus) s.perfects = (s.perfects || 0) + 1;
+  award(quiz.earned + bonus);
+  track('round');
+  track('category', 1, quiz.cat.id);
+
+  const result = { cat: quiz.cat, correct: quiz.correct, total, earned: quiz.earned, bonus };
+  quiz = null;
+  lock(false);
+  renderResults(result);
+}
+
+function renderResults(r) {
+  screen = 'results';
+  const ratio = r.correct / r.total;
+  const [emoji, title] =
+    ratio === 1 ? ['🏆', 'Perfect round!'] :
+    ratio >= 0.6 ? ['🎉', 'Nice work!'] :
+    ratio > 0 ? ['💪', 'Keep practicing!'] : ['🤔', 'Tough one!'];
+
+  app.innerHTML = `
+    <section class="card results">
+      <div class="big-emoji">${emoji}</div>
+      <h1>${title}</h1>
+      <p class="muted">${r.cat.icon} ${esc(r.cat.name)}</p>
+      <div class="score">${r.correct}<span>/${r.total} correct</span></div>
+      <div class="earned">
+        <div><span>Points from answers</span><b>+${r.earned}</b></div>
+        ${r.bonus ? `<div><span>Perfect round bonus</span><b>+${r.bonus}</b></div>` : ''}
+        <div class="total"><span>Earned this round</span><b>⭐ +${r.earned + r.bonus}</b></div>
+        <div><span>New balance</span><b>⭐ ${me.points}</b></div>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="againBtn" type="button">Play again</button>
+        <button class="btn ghost" data-quick type="button">🎲 Quick Play</button>
+        <button class="btn ghost" data-go="quiz" type="button">Pick a category</button>
+        <button class="btn ghost" data-go="home" type="button">Daily quests</button>
+      </div>
+    </section>`;
+  $('#againBtn').onclick = () => startQuiz(r.cat.id);
+  $('#againBtn').focus();
+  if (r.bonus) celebrate();
+}
+
+// Answer quiz questions with number keys 1–4
+document.addEventListener('keydown', e => {
+  if (!quiz || quiz.answered || e.ctrlKey || e.metaKey || e.altKey) return;
+  const i = '1234'.indexOf(e.key);
+  if (i === -1) return;
+  const btn = app.querySelector(`.option[data-i="${i}"]`);
+  if (btn && !btn.disabled) answer(i);
+});
+
+/* ---------- Quick Play ---------- */
+// Spins through the games like a slot machine, lands on a random one, then starts it.
+let lastQuick = null;
+function quickPlay() {
+  stopEverything();
+  updateTopbar(null);
+  lock(true);
+  screen = 'quick';
+  const choices = QUICK_GAMES.filter(g => g.id !== lastQuick); // never the same game twice in a row
+  const pick = choices[Math.floor(Math.random() * choices.length)];
+  const cat = CATEGORIES[Math.floor(Math.random() * CATEGORIES.length)];
+  lastQuick = pick.id;
+
+  app.innerHTML = `
+    <section class="card quick">
+      <h2>🎲 Quick Play</h2>
+      <p class="muted">Picking a random game...</p>
+      <div class="slot" id="slot"><div class="slot-icon" id="slotIcon"></div><div class="slot-name" id="slotName"></div></div>
+      <p class="slot-hint" id="slotHint">&nbsp;</p>
+    </section>`;
+
+  const TICKS = 14;
+  let tickNo = 0;
+  let idx = Math.floor(Math.random() * QUICK_GAMES.length);
+  let timer = null;
+  const show = (icon, name) => {
+    $('#slotIcon').textContent = icon;
+    $('#slotName').textContent = name;
+    const slot = $('#slot');
+    slot.classList.remove('tick');
+    void slot.offsetWidth;
+    slot.classList.add('tick');
+  };
+  const step = () => {
+    tickNo++;
+    if (tickNo < TICKS) {
+      idx = (idx + 1) % QUICK_GAMES.length;
+      show(QUICK_GAMES[idx].icon, QUICK_GAMES[idx].name);
+      popSound();
+      timer = setTimeout(step, 40 + tickNo * tickNo * 1.4); // slows down like a real spinner
+      return;
+    }
+    // Landed!
+    show(pick.id === 'quiz' ? cat.icon : pick.icon, pick.id === 'quiz' ? `${cat.name} Quiz` : pick.name);
+    $('#slot').classList.add('landed');
+    $('#slotHint').textContent = "Let's go!";
+    chime();
+    timer = setTimeout(() => {
+      cleanup = null;
+      lock(false);
+      pick.start(cat);
+    }, 1000);
+  };
+  cleanup = () => { clearTimeout(timer); lock(false); };
+  step();
+  window.scrollTo(0, 0);
+}
+
+/* ---------- Focus Zone ---------- */
+function renderFocus() {
+  const f = me.focus;
+  const sub = {
+    timer: f.minutes ? `${f.minutes} min focused so far` : `Earn ⭐ ${FOCUS_POINTS_PER_MIN} per minute`,
+    breathe: f.breaths ? `Done ${plural(f.breaths, 'time')}` : `1 minute · ⭐ ${BREATHE_POINTS}`,
+    memory: f.best.memory ? `Best: ${f.best.memory} moves` : 'Up to ⭐ 40',
+    stroop: f.best.stroop !== undefined ? `Best: ${f.best.stroop} points` : `${STROOP_TIME} seconds · ⭐ = your score`,
+    schulte: f.best.schulte ? `Best: ${f.best.schulte}s` : 'Up to ⭐ 50',
+    sequence: f.best.sequence ? `Best: level ${f.best.sequence}` : 'Up to ⭐ 60',
+    reaction: f.best.reaction ? `Best: ${f.best.reaction} ms` : '5 tries · up to ⭐ 50',
+    odd: f.best.odd !== undefined ? `Best: ${f.best.odd} found` : `${ODD_TIME} seconds · up to ⭐ 50`,
+  };
+  const tip = FOCUS_TIPS[Math.floor(Date.now() / 86400000) % FOCUS_TIPS.length];
+
+  app.innerHTML = `
+    <section class="banner" style="${grad(2)}">
+      <div>
+        <h1>🎯 Focus Zone</h1>
+        <p>Short exercises that train attention, memory and calm. Each one earns points.</p>
+      </div>
+      <div class="balance" title="Total minutes in the Focus Timer">⏳ ${f.minutes} min</div>
+    </section>
+
+    <section class="grid tiles">
+      ${ACTIVITIES.map((a, i) => `
+        <button class="tile" data-activity="${a.id}" type="button" style="${grad(i + 1)}">
+          <span class="tile-icon">${a.icon}</span>
+          <span class="tile-name">${a.name}</span>
+          <span class="tile-desc">${a.blurb}</span>
+          <span class="tile-sub">${sub[a.id]}</span>
+        </button>`).join('')}
+    </section>
+
+    <section class="card tip">
+      <span class="tip-icon">💡</span>
+      <div><b>Focus tip of the day</b><p class="muted">${tip}</p></div>
+    </section>`;
+
+  app.querySelectorAll('[data-activity]').forEach(b => b.onclick = () => openActivity(b.dataset.activity));
+}
+
+function openActivity(id) {
+  stopEverything();
+  screen = 'activity';
+  updateTopbar('focus');
+  const screens = {
+    timer: renderTimerSetup, breathe: renderBreathe, memory: startMemory, stroop: renderStroopIntro,
+    schulte: startSchulte, sequence: startSequence, reaction: startReaction, odd: startOdd,
+  };
+  screens[id]();
+  window.scrollTo(0, 0);
+}
+
+function activityFrame(a, inner) {
+  return `
+    <section class="card activity">
+      <div class="activity-head">
+        <button class="btn ghost small back-btn" data-go="focus" type="button">← Focus Zone</button>
+        <h2>${a.icon} ${a.name}</h2>
+      </div>
+      ${inner}
+    </section>`;
+}
+
+function renderActivityDone(a, emoji, title, pts, note, again, party = false) {
+  if (party) celebrate();
+  app.innerHTML = activityFrame(a, `
+    <div class="done">
+      <div class="big-emoji">${emoji}</div>
+      <h2>${title}</h2>
+      ${note ? `<p class="muted">${note}</p>` : ''}
+      <div class="earned-pill">⭐ +${pts} points</div>
+      <div class="actions">
+        <button class="btn primary" id="againBtn" type="button">Go again</button>
+        <button class="btn ghost" data-quick type="button">🎲 Quick Play</button>
+        <button class="btn ghost" data-go="focus" type="button">Back to Focus Zone</button>
+      </div>
+    </div>`);
+  $('#againBtn').onclick = again;
+  $('#againBtn').focus(); // Enter = go again
+}
+
+/* --- Focus Timer --- */
+function renderTimerSetup() {
+  const a = act('timer');
+  let chosen = me.focus.lastLength;
+  app.innerHTML = activityFrame(a, `
+    <p class="muted">Choose how long to focus. Put your phone away and stay on this page. Switching tabs counts as a distraction.</p>
+    <div class="choice-row">
+      ${FOCUS_LENGTHS.map(m => `
+        <button class="choice ${m === chosen ? 'active' : ''}" data-min="${m}" type="button">
+          <b>${m} min</b><span>⭐ ${m * FOCUS_POINTS_PER_MIN}</span>
+        </button>`).join('')}
+    </div>
+    <div class="ambient-row">
+      <span class="ambient-label">Background sound <span class="muted small">(click to preview)</span></span>
+      ${ambientChips(me.focus.ambient)}
+    </div>
+    <label>What will you work on? <span class="muted">(optional)</span>
+      <input id="focusTask" maxlength="60" placeholder="e.g. Math homework">
+    </label>
+    <button class="btn primary big block" id="startFocus" type="button">Start focusing</button>`);
+
+  app.querySelectorAll('.choice').forEach(b => b.onclick = () => {
+    chosen = +b.dataset.min;
+    app.querySelectorAll('.choice').forEach(x => x.classList.toggle('active', x === b));
+  });
+  $('#startFocus').onclick = () => {
+    if (!FOCUS_LENGTHS.includes(chosen)) chosen = FOCUS_LENGTHS[0];
+    me.focus.lastLength = chosen;
+    saveMe();
+    startFocusTimer(chosen, $('#focusTask').value.trim());
+  };
+  $('#focusTask').onkeydown = e => { if (e.key === 'Enter') $('#startFocus').click(); };
+  bindAmbientChips(id => {
+    if (id !== 'none' && !soundOn) return toast('Sound is off. Press M or the 🔊 button to hear it.');
+    playAmbient(id, 3000); // short preview
+  });
+}
+
+const ambientChips = current => AMBIENTS.map(s =>
+  `<button class="chip ${s.id === current ? 'active' : ''}" data-amb="${s.id}" type="button">${s.icon} ${s.name}</button>`).join('');
+
+function bindAmbientChips(onPick) {
+  app.querySelectorAll('[data-amb]').forEach(b => b.onclick = () => {
+    me.focus.ambient = b.dataset.amb;
+    saveMe();
+    app.querySelectorAll('[data-amb]').forEach(x => x.classList.toggle('active', x === b));
+    onPick(b.dataset.amb);
+  });
+}
+
+function startFocusTimer(minutes, task) {
+  const a = act('timer');
+  const total = minutes * 60000;
+  const t = { deadline: Date.now() + total, remaining: total, paused: false, distractions: 0, finished: false };
+  const RADIUS = 88;
+  const CIRC = 2 * Math.PI * RADIUS;
+  lock(true);
+
+  app.innerHTML = activityFrame(a, `
+    <div class="ring-wrap">
+      <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+        <defs>
+          <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" style="stop-color:var(--accent)"/><stop offset="1" style="stop-color:var(--accent-2)"/>
+          </linearGradient>
+        </defs>
+        <circle class="ring-bg" cx="100" cy="100" r="${RADIUS}"/>
+        <circle class="ring-fg" id="ringFg" cx="100" cy="100" r="${RADIUS}" style="stroke-dasharray:${CIRC}"/>
+      </svg>
+      <div class="ring-text">
+        <div class="ring-time" id="ringTime"></div>
+        <div class="muted small">${task ? esc(task) : 'Stay focused'}</div>
+      </div>
+    </div>
+    <p class="center muted small" id="distractText">No distractions so far. Keep going!</p>
+    <div class="center-row">
+      <button class="btn ghost" id="pauseBtn" type="button">Pause</button>
+      <button class="btn ghost" id="giveUpBtn" type="button">Give up</button>
+    </div>
+    <div class="ambient-row running-ambient">${ambientChips(me.focus.ambient)}</div>`);
+
+  const draw = () => {
+    const left = t.paused ? t.remaining : Math.max(0, t.deadline - Date.now());
+    const secs = Math.ceil(left / 1000);
+    const clock = `${String(Math.floor(secs / 60)).padStart(2, '0')}:${String(secs % 60).padStart(2, '0')}`;
+    $('#ringTime').textContent = clock;
+    $('#ringFg').style.strokeDashoffset = CIRC * (1 - left / total);
+    document.title = `${clock} · Focus`;
+    if (left <= 0 && !t.finished) finish();
+  };
+  const onVisibility = () => {
+    if (document.hidden && !t.paused) {
+      t.distractions++;
+      $('#distractText').textContent = `You've left this page ${plural(t.distractions, 'time')}. Stay here!`;
+    }
+  };
+  document.addEventListener('visibilitychange', onVisibility);
+  const iv = setInterval(draw, 250);
+  cleanup = () => {
+    clearInterval(iv);
+    document.removeEventListener('visibilitychange', onVisibility);
+    document.title = 'DailyFocus';
+    stopAmbient();
+    ambientWanted = null;
+    lock(false);
+  };
+  draw();
+  ambientWanted = me.focus.ambient;
+  playAmbient(ambientWanted);
+  bindAmbientChips(id => {
+    ambientWanted = id;
+    if (!t.paused) playAmbient(id);
+  });
+
+  $('#pauseBtn').onclick = e => {
+    if (t.paused) {
+      t.deadline = Date.now() + t.remaining;
+      t.paused = false;
+      e.currentTarget.textContent = 'Pause';
+      playAmbient(ambientWanted);
+    } else {
+      t.remaining = Math.max(0, t.deadline - Date.now());
+      t.paused = true;
+      e.currentTarget.textContent = 'Resume';
+      stopAmbient();
+    }
+    draw();
+  };
+  armTwoStep($('#giveUpBtn'), 'Give up', () => {
+    toast('Session ended early. No points this time.');
+    go('focus');
+  });
+
+  function finish() {
+    t.finished = true;
+    stopActivity();
+    const pts = minutes * FOCUS_POINTS_PER_MIN;
+    me.focus.minutes += minutes;
+    me.focus.sessions++;
+    logDay('focus', minutes);
+    award(pts);
+    if (minutes >= 25 && !t.distractions) me.focus.clean++;
+    track('focusMinutes', minutes);
+    track('activity', 1, 'timer');
+    chime();
+    if (document.hidden) notify('Focus session done! 🎉', `${minutes} minutes of focus · ⭐ +${pts} points`);
+    const note = t.distractions
+      ? `You left the page ${plural(t.distractions, 'time')}. Try for zero next time!`
+      : 'Zero distractions. Amazing focus!';
+    renderActivityDone(a, '🎉', `${minutes} minutes of focus!`, pts, note, () => openActivity('timer'), true);
+  }
+}
+
+/* --- Box Breathing --- */
+function renderBreathe() {
+  const a = act('breathe');
+  app.innerHTML = activityFrame(a, `
+    <p class="muted center">Follow the circle. Breathe in for 4 seconds, hold for 4, breathe out for 4, hold for 4. Four rounds, about one minute.</p>
+    <div class="breathe-stage">
+      <div class="breathe-circle" id="bCircle"></div>
+      <div class="breathe-text"><b id="bText">Ready?</b><span id="bCount"></span></div>
+    </div>
+    <p class="center muted" id="bRound">&nbsp;</p>
+    <div class="center-row" id="bControls"><button class="btn primary big" id="bStart" type="button">Start</button></div>`);
+  $('#bStart').onclick = runBreathe;
+  $('#bStart').focus();
+}
+
+function runBreathe() {
+  const a = act('breathe');
+  const PHASES = [['Breathe in', true], ['Hold', true], ['Breathe out', false], ['Hold', false]];
+  const ROUNDS = 4;
+  const PHASE_SECONDS = 4;
+  let step = 0;
+  let count = 0;
+
+  $('#bControls').innerHTML = '<button class="btn ghost" id="bStop" type="button">Stop</button>';
+  $('#bStop').onclick = () => { stopActivity(); renderBreathe(); };
+  const iv = setInterval(everySecond, 1000);
+  cleanup = () => clearInterval(iv);
+  startPhase();
+
+  function startPhase() {
+    const [label, big] = PHASES[step % PHASES.length];
+    $('#bCircle').classList.toggle('big', big);
+    $('#bText').textContent = label;
+    $('#bRound').textContent = `Round ${Math.floor(step / PHASES.length) + 1} of ${ROUNDS}`;
+    count = PHASE_SECONDS;
+    $('#bCount').textContent = count;
+  }
+  function everySecond() {
+    count--;
+    if (count > 0) { $('#bCount').textContent = count; return; }
+    step++;
+    if (step >= ROUNDS * PHASES.length) return finish();
+    startPhase();
+  }
+  function finish() {
+    stopActivity();
+    me.focus.breaths++;
+    award(BREATHE_POINTS);
+    track('breathe');
+    track('activity', 1, 'breathe');
+    renderActivityDone(a, '😌', 'Nice and calm.', BREATHE_POINTS, 'Try this before a test or whenever you feel stressed.', () => openActivity('breathe'));
+  }
+}
+
+/* --- Memory Match --- */
+function startMemory() {
+  const a = act('memory');
+  const icons = shuffle([...MEMORY_EMOJI]).slice(0, 8);
+  const deck = shuffle([...icons, ...icons]);
+  const g = { open: [], pairs: 0, moves: 0, start: Date.now(), busy: false };
+
+  app.innerHTML = activityFrame(a, `
+    <div class="game-bar">
+      <span>Moves: <b id="mMoves">0</b></span>
+      <span>Pairs: <b id="mPairs">0</b>/8</span>
+      <span>Time: <b id="mTime">0</b>s</span>
+    </div>
+    <div class="memory-grid">
+      ${deck.map((e, i) => `
+        <button class="mcard" data-i="${i}" type="button" aria-label="Card ${i + 1}">
+          <span class="front">${e}</span><span class="back">?</span>
+        </button>`).join('')}
+    </div>`);
+
+  let pending = null;
+  const iv = setInterval(() => { $('#mTime').textContent = Math.floor((Date.now() - g.start) / 1000); }, 250);
+  cleanup = () => { clearInterval(iv); clearTimeout(pending); };
+
+  app.querySelectorAll('.mcard').forEach(card => card.onclick = () => {
+    if (g.busy || card.classList.contains('up')) return;
+    card.classList.add('up');
+    g.open.push(card);
+    if (g.open.length < 2) return;
+
+    g.moves++;
+    $('#mMoves').textContent = g.moves;
+    const [x, y] = g.open;
+    g.open = [];
+    if (deck[x.dataset.i] === deck[y.dataset.i]) {
+      x.classList.add('matched');
+      y.classList.add('matched');
+      g.pairs++;
+      $('#mPairs').textContent = g.pairs;
+      if (g.pairs === 8) { g.busy = true; pending = setTimeout(win, 600); }
+    } else {
+      g.busy = true;
+      pending = setTimeout(() => {
+        x.classList.remove('up');
+        y.classList.remove('up');
+        g.busy = false;
+      }, 800);
+    }
+  });
+
+  function win() {
+    stopActivity();
+    const secs = Math.round((Date.now() - g.start) / 1000);
+    const pts = Math.max(10, 40 - (g.moves - 8) * 2);
+    const best = me.focus.best.memory;
+    const isBest = !best || g.moves < best;
+    if (isBest) me.focus.best.memory = g.moves;
+    award(pts);
+    track('memory');
+    track('activity', 1, 'memory');
+    const note = `${secs} seconds. ${isBest ? '🏅 New personal best!' : `Your best is ${best} moves.`}`;
+    renderActivityDone(a, '🧩', `Solved in ${g.moves} moves!`, pts, note, startMemory, isBest);
+  }
+}
+
+/* --- Color Clash (Stroop test) --- */
+function renderStroopIntro() {
+  const a = act('stroop');
+  app.innerHTML = activityFrame(a, `
+    <div class="intro">
+      <p>A color word appears, printed in a color. Click the button for the <b>ink color</b>, not the word.</p>
+      <div class="stroop-example"><span style="color:${STROOP_COLORS[1].hex}">RED</span> → click <b>Blue</b></div>
+      <p class="muted small">You have ${STROOP_TIME} seconds. +1 for right, −1 for wrong. Keys 1–4 work too.</p>
+      <button class="btn primary big" id="stroopGo" type="button">Start</button>
+    </div>`);
+  $('#stroopGo').onclick = startStroop;
+  $('#stroopGo').focus();
+}
+
+function startStroop() {
+  const a = act('stroop');
+  const g = { score: 0, right: 0, wrong: 0, deadline: Date.now() + STROOP_TIME * 1000, ink: null, over: false };
+  const randomColor = () => STROOP_COLORS[Math.floor(Math.random() * STROOP_COLORS.length)];
+
+  app.innerHTML = activityFrame(a, `
+    <div class="game-bar">
+      <span>Score: <b id="sScore">0</b></span>
+      <span>Time: <b id="sTime">${STROOP_TIME}</b>s</span>
+    </div>
+    <div class="stroop-stage" id="sStage"><span id="sWord"></span></div>
+    <div class="stroop-buttons">
+      ${STROOP_COLORS.map((c, i) => `
+        <button class="color-btn" data-c="${i}" type="button" style="--c:${c.hex};--t:${c.text}"><span class="key">${i + 1}</span>${c.name}</button>`).join('')}
+    </div>`);
+
+  const nextWord = () => {
+    const word = randomColor();
+    let ink = word;
+    if (Math.random() < 0.75) while (ink === word) ink = randomColor(); // mostly mismatched
+    g.ink = ink;
+    const el = $('#sWord');
+    el.textContent = word.name.toUpperCase();
+    el.style.color = ink.hex;
+    el.classList.remove('pop');
+    void el.offsetWidth;
+    el.classList.add('pop');
+  };
+  const pick = i => {
+    if (g.over) return;
+    const ok = STROOP_COLORS[i] === g.ink;
+    if (ok) { g.score++; g.right++; } else { g.score = Math.max(0, g.score - 1); g.wrong++; }
+    $('#sScore').textContent = g.score;
+    const stage = $('#sStage');
+    stage.classList.remove('flash-good', 'flash-bad');
+    void stage.offsetWidth;
+    stage.classList.add(ok ? 'flash-good' : 'flash-bad');
+    nextWord();
+  };
+
+  app.querySelectorAll('.color-btn').forEach(b => b.onclick = () => pick(+b.dataset.c));
+  const onKey = e => {
+    const i = '1234'.indexOf(e.key);
+    if (i !== -1) pick(i);
+  };
+  document.addEventListener('keydown', onKey);
+  const iv = setInterval(() => {
+    const left = Math.max(0, g.deadline - Date.now());
+    $('#sTime').textContent = Math.ceil(left / 1000);
+    if (left <= 0) end();
+  }, 100);
+  cleanup = () => { clearInterval(iv); document.removeEventListener('keydown', onKey); };
+  nextWord();
+
+  function end() {
+    g.over = true;
+    stopActivity();
+    const best = me.focus.best.stroop;
+    const isBest = best === undefined || g.score > best;
+    if (isBest) me.focus.best.stroop = g.score;
+    award(g.score);
+    track('stroop', g.score);
+    track('activity', 1, 'stroop');
+    const note = `${g.right} right, ${g.wrong} wrong. ${isBest ? '🏅 New personal best!' : `Your best is ${best}.`}`;
+    renderActivityDone(a, '🎨', `You scored ${g.score}!`, g.score, note, startStroop, isBest && g.score > 0);
+  }
+}
+
+/* --- Number Hunt (Schulte table) --- */
+function startSchulte() {
+  const a = act('schulte');
+  const nums = shuffle(Array.from({ length: 25 }, (_, i) => i + 1));
+  const g = { next: 1, start: Date.now(), mistakes: 0 };
+
+  app.innerHTML = activityFrame(a, `
+    <div class="game-bar">
+      <span>Find: <b id="hNext">1</b></span>
+      <span>Mistakes: <b id="hMiss">0</b></span>
+      <span>Time: <b id="hTime">0.0</b>s</span>
+    </div>
+    <p class="muted small center">Click the numbers from 1 to 25 in order. Try to keep your eyes near the middle.</p>
+    <div class="schulte-grid">
+      ${nums.map((n, i) => `<button class="cell" data-n="${n}" type="button" style="--h:${(i * 47) % 360}">${n}</button>`).join('')}
+    </div>`);
+
+  const iv = setInterval(() => { $('#hTime').textContent = ((Date.now() - g.start) / 1000).toFixed(1); }, 100);
+  cleanup = () => clearInterval(iv);
+
+  app.querySelectorAll('.cell').forEach(c => c.onclick = () => {
+    const n = +c.dataset.n;
+    if (n !== g.next) {
+      g.mistakes++;
+      $('#hMiss').textContent = g.mistakes;
+      c.classList.remove('shake');
+      void c.offsetWidth;
+      c.classList.add('shake');
+      return;
+    }
+    c.classList.add('found');
+    c.disabled = true;
+    g.next++;
+    if (g.next > 25) return finish();
+    $('#hNext').textContent = g.next;
+  });
+
+  function finish() {
+    stopActivity();
+    const secs = Math.round(((Date.now() - g.start) / 1000) * 10) / 10;
+    const pts = Math.max(10, Math.min(50, Math.round(70 - secs)));
+    const best = me.focus.best.schulte;
+    const isBest = !best || secs < best;
+    if (isBest) me.focus.best.schulte = secs;
+    award(pts);
+    if (secs < 60) track('schulteFast');
+    track('activity', 1, 'schulte');
+    const note = `${plural(g.mistakes, 'mistake')}. ${isBest ? '🏅 New personal best!' : `Your best is ${best}s.`}`;
+    renderActivityDone(a, '🔢', `Done in ${secs} seconds!`, pts, note, startSchulte, isBest);
+  }
+}
+
+/* --- Sequence Memory --- */
+function startSequence() {
+  const a = act('sequence');
+  const g = { seq: [], pos: 0, over: false };
+  app.innerHTML = activityFrame(a, `
+    <div class="game-bar">
+      <span>Level: <b id="qLevel">1</b></span>
+      <span id="qStatus">Watch closely...</span>
+    </div>
+    <div class="seq-grid">
+      ${Array.from({ length: 9 }, (_, i) => `<button class="seq-tile" data-t="${i}" type="button" style="${grad(i)}" aria-label="Tile ${i + 1}" disabled></button>`).join('')}
+    </div>
+    <p class="muted small center">Watch the tiles light up, then click them in the same order. Each level adds one more.</p>`);
+
+  const timers = [];
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  cleanup = () => timers.forEach(clearTimeout);
+  const tiles = [...app.querySelectorAll('.seq-tile')];
+  const setTiles = on => tiles.forEach(t => { t.disabled = !on; });
+  const flash = i => {
+    tiles[i].classList.add('lit');
+    popSound();
+    later(() => tiles[i].classList.remove('lit'), 320);
+  };
+  const nextLevel = () => {
+    g.seq.push(Math.floor(Math.random() * 9));
+    g.pos = 0;
+    $('#qLevel').textContent = g.seq.length;
+    $('#qStatus').textContent = 'Watch closely...';
+    setTiles(false);
+    const gap = Math.max(380, 650 - g.seq.length * 25); // gets a little faster
+    g.seq.forEach((t, k) => later(() => flash(t), 600 + k * gap));
+    later(() => { $('#qStatus').textContent = 'Your turn!'; setTiles(true); }, 600 + g.seq.length * gap);
+  };
+
+  tiles.forEach(tile => tile.onclick = () => {
+    if (g.over) return;
+    const i = +tile.dataset.t;
+    flash(i);
+    if (i !== g.seq[g.pos]) return gameOver(tile);
+    g.pos++;
+    if (g.pos === g.seq.length) {
+      setTiles(false);
+      $('#qStatus').textContent = '✅ Nice!';
+      later(nextLevel, 700);
+    }
+  });
+  nextLevel();
+
+  function gameOver(tile) {
+    g.over = true;
+    setTiles(false);
+    tile.classList.add('wrong-tile', 'shake');
+    $('#qStatus').textContent = '❌ Oops!';
+    const level = g.seq.length - 1; // levels fully completed
+    later(() => {
+      stopActivity();
+      const pts = Math.max(5, Math.min(60, level * 5));
+      const best = me.focus.best.sequence;
+      const isBest = level > 0 && (!best || level > best);
+      if (isBest) me.focus.best.sequence = level;
+      award(pts);
+      track('sequence', level);
+      track('activity', 1, 'sequence');
+      const note = isBest ? '🏅 New personal best!' : best ? `Your best is level ${best}.` : 'Keep practicing to remember longer patterns.';
+      renderActivityDone(a, '🔷', `You reached level ${level}!`, pts, note, startSequence, isBest);
+    }, 900);
+  }
+}
+
+/* --- Reaction Time --- */
+function startReaction() {
+  const a = act('reaction');
+  const ROUNDS = 5;
+  const g = { times: [], state: 'idle', goAt: 0, early: 0 };
+  app.innerHTML = activityFrame(a, `
+    <div class="game-bar">
+      <span>Try: <b id="rRound">1</b>/${ROUNDS}</span>
+      <span>Last: <b id="rLast">–</b></span>
+      <span>Average: <b id="rAvg">–</b></span>
+    </div>
+    <button class="reaction-pad idle" id="rPad" type="button">
+      <b id="rText">Click to start</b>
+      <span id="rSub">When the box turns green, click as fast as you can. You can also press Space.</span>
+    </button>`);
+
+  const pad = $('#rPad');
+  let timer = null;
+  const set = (state, text, sub = '') => {
+    g.state = state;
+    pad.className = 'reaction-pad ' + state;
+    $('#rText').textContent = text;
+    $('#rSub').textContent = sub;
+  };
+  const average = () => Math.round(g.times.reduce((sum, t) => sum + t, 0) / g.times.length);
+  const arm = () => {
+    set('waiting', 'Wait for green...');
+    timer = setTimeout(() => {
+      set('go', 'CLICK!');
+      g.goAt = performance.now();
+    }, 1200 + Math.random() * 2800);
+  };
+  const hit = () => {
+    if (g.state === 'idle' || g.state === 'result' || g.state === 'early') return arm();
+    if (g.state === 'waiting') {
+      clearTimeout(timer);
+      g.early++;
+      return set('early', 'Too soon! 😅', 'Wait for green. Click to try again.');
+    }
+    if (g.state === 'go') {
+      const ms = Math.round(performance.now() - g.goAt);
+      g.times.push(ms);
+      $('#rLast').textContent = `${ms} ms`;
+      $('#rAvg').textContent = `${average()} ms`;
+      if (g.times.length >= ROUNDS) return finish();
+      $('#rRound').textContent = g.times.length + 1;
+      set('result', `${ms} ms`, 'Click to go again');
+    }
+  };
+  pad.onpointerdown = e => { e.preventDefault(); hit(); }; // pointerdown reacts faster than click
+  const onKey = e => { if (e.key === ' ') { e.preventDefault(); hit(); } };
+  document.addEventListener('keydown', onKey);
+  cleanup = () => { clearTimeout(timer); document.removeEventListener('keydown', onKey); };
+
+  function finish() {
+    stopActivity();
+    const avg = average();
+    const pts = Math.max(5, Math.min(50, Math.round((600 - avg) / 7)));
+    const best = me.focus.best.reaction;
+    const isBest = !best || avg < best;
+    if (isBest) me.focus.best.reaction = avg;
+    award(pts);
+    track('reaction');
+    track('activity', 1, 'reaction');
+    const note = `Your times: ${g.times.join(', ')} ms.${g.early ? ` Early clicks: ${g.early}.` : ''} ${isBest ? '🏅 New personal best!' : `Your best is ${best} ms.`}`;
+    renderActivityDone(a, '⚡', `Average: ${avg} ms`, pts, note, startReaction, isBest);
+  }
+}
+
+/* --- Odd One Out --- */
+function startOdd() {
+  const a = act('odd');
+  const g = { found: 0, misses: 0, deadline: Date.now() + ODD_TIME * 1000, over: false };
+  app.innerHTML = activityFrame(a, `
+    <div class="game-bar">
+      <span>Found: <b id="oScore">0</b></span>
+      <span>Time: <b id="oTime">${ODD_TIME}</b>s</span>
+    </div>
+    <p class="muted small center">Click the one that's different. Wrong clicks cost 2 seconds!</p>
+    <div class="odd-grid" id="oGrid"></div>`);
+
+  const grid = $('#oGrid');
+  const newGrid = () => {
+    const size = Math.min(6, 3 + Math.floor(g.found / 3)); // grid grows as you go
+    const [same, odd] = shuffle([...ODD_PAIRS[Math.floor(Math.random() * ODD_PAIRS.length)]]);
+    const oddAt = Math.floor(Math.random() * size * size);
+    grid.style.setProperty('--n', size);
+    grid.innerHTML = Array.from({ length: size * size }, (_, i) =>
+      `<button class="odd-cell" data-odd="${i === oddAt ? 1 : 0}" type="button">${i === oddAt ? odd : same}</button>`).join('');
+  };
+  grid.onclick = e => {
+    const cell = e.target.closest('.odd-cell');
+    if (!cell || g.over) return;
+    if (cell.dataset.odd === '1') {
+      g.found++;
+      $('#oScore').textContent = g.found;
+      popSound();
+      newGrid();
+    } else {
+      g.misses++;
+      g.deadline -= 2000;
+      cell.classList.remove('shake');
+      void cell.offsetWidth;
+      cell.classList.add('shake');
+    }
+  };
+  const iv = setInterval(() => {
+    const left = Math.max(0, g.deadline - Date.now());
+    $('#oTime').textContent = Math.ceil(left / 1000);
+    if (left <= 0) end();
+  }, 100);
+  cleanup = () => clearInterval(iv);
+  newGrid();
+
+  function end() {
+    g.over = true;
+    stopActivity();
+    const pts = Math.min(50, g.found * 3);
+    const best = me.focus.best.odd;
+    const isBest = best === undefined || g.found > best;
+    if (isBest) me.focus.best.odd = g.found;
+    award(pts);
+    track('odd', g.found);
+    track('activity', 1, 'odd');
+    const note = `${plural(g.misses, 'wrong click')}. ${isBest ? '🏅 New personal best!' : `Your best is ${best}.`}`;
+    renderActivityDone(a, '👀', `You found ${g.found}!`, pts, note, startOdd, isBest && g.found > 0);
+  }
+}
+
+/* ---------- Start ---------- */
+(function init() {
+  const saved = localStorage.getItem(SESSION_KEY);
+  me = saved ? findUser(saved) : null;
+  applyTheme();
+  if (me) {
+    saveMe(); // unlocks any achievements you've already earned
+    go('home');
+  } else {
+    renderAuth();
+  }
+})();
+</script>
+</body>
+</html>
